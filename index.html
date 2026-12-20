@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>専門統計調査士 最短合格ハック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="onKatexLoaded()"></script>
+  <style>
+    /* ==================== 1. フォント設計（本文Noto Sans JP / 数式KaTeX保護） ==================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    body, button, input, select, textarea {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --bg: #07090F;
+      --surface: #111622;
+      --surface2: #192133;
+      --glass: rgba(7, 9, 15, 0.88);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #243047;
+      --coral: #FF5A5F;
+      --coral-bg: rgba(255, 90, 95, 0.14);
+      --emerald: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --cyan: #06B6D4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface2: #F8FAFC;
+      --glass: rgba(255, 255, 255, 0.92);
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --coral: #E11D48;
+      --coral-bg: rgba(225, 29, 72, 0.10);
+      --emerald: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.10);
+      --amber: #D97706;
+      --amber-bg: rgba(217, 119, 6, 0.10);
+      --cyan: #0284C7;
+      --cyan-bg: rgba(2, 132, 199, 0.10);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: #000; color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+    }
+    [data-theme="light"] body { background: #E2E8F0; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* KaTeX 表示チューニング */
+    .math-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .math-block .katex-display { margin: 0.25em 0; }
+    .katex { font-size: 1.04em; color: var(--text); }
+
+    /* iPhone 18 Pro Max アプリシェル */
+    .app-shell {
+      max-width: 440px; min-height: 100dvh; margin: 0 auto;
+      background: var(--bg); display: flex; flex-direction: column;
+      position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    /* ==================== 2. ヘッダー & ボトムナビ ==================== */
+    .app-header {
+      position: sticky; top: 0; z-index: 30;
+      padding: max(10px, var(--sat)) 12px 10px;
+      background: var(--glass);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--coral), #BE123C);
+      color: #fff; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 13.5px; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
+    .brand-badges { display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
+    .hdr-badge {
+      font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
+      background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .hdr-badge.ok { background: var(--emerald-bg); color: var(--emerald); border-color: transparent; }
+    .hdr-badge.ng { background: var(--coral-bg); color: var(--coral); border-color: transparent; }
+
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .icon-btn {
+      height: 34px; padding: 0 9px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 11.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+      cursor: pointer; transition: transform 0.1s;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .app-main { flex: 1; padding: 12px 13px 115px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px; z-index: 40;
+      padding: 6px 8px max(10px, var(--sab));
+      background: var(--glass);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 6px 2px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; transition: color 0.15s, background 0.15s;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn .lbl { font-size: 10px; font-weight: 900; }
+    .nav-btn.active { color: var(--emerald); background: var(--emerald-bg); }
+
+    .thumb-dock {
+      position: fixed; bottom: calc(60px + max(10px, var(--sab)));
+      left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px; z-index: 35;
+      padding: 8px 13px; background: var(--glass);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ==================== 3. 共通UIコンポーネント ==================== */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .card-tight { padding: 11px 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stack { display: flex; flex-direction: column; gap: 9px; }
+
+    .btn {
+      min-height: 52px; width: 100%; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface2);
+      color: var(--text); font-size: 13px; font-weight: 900; padding: 10px 12px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn-sm { min-height: 34px; width: auto; padding: 5px 10px; font-size: 11px; border-radius: 10px; }
+    .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn-coral { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .btn-cyan { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+    .btn-outline-emerald { background: var(--emerald-bg); color: var(--emerald); border: 2px solid var(--emerald); }
+    .btn-outline-coral { background: var(--coral-bg); color: var(--coral); border: 2px solid var(--coral); }
+    .btn-outline-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1.5px solid var(--cyan); }
+    .btn-outline-amber { background: var(--amber-bg); color: var(--amber); border: 1.5px solid var(--amber); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .pill-coral { background: var(--coral-bg); color: var(--coral); border-color: transparent; }
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: transparent; }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+    .pill-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: transparent; }
+
+    .chip-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; padding: 6px 10px; border-radius: 10px;
+      font-size: 11px; font-weight: 700; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+
+    .progress-track { width: 100%; height: 6px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--cyan); border-radius: 999px; transition: width 0.3s; }
+
+    /* 合格ハック3要素ボックス */
+    .hack-box { border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.58; }
+    .hack-wana { background: var(--amber-bg); border-left: 4px solid var(--amber); }
+    .hack-trick { background: var(--coral-bg); border-left: 4px solid var(--coral); }
+    .hack-rule { background: var(--emerald-bg); border-left: 4px solid var(--emerald); }
+    .hack-bball { background: var(--cyan-bg); border-left: 4px solid var(--cyan); }
+    .hack-title { display: block; font-size: 11px; font-weight: 900; margin-bottom: 3px; }
+
+    /* 赤シート暗記 */
+    .mask-kw {
+      font-weight: 900; color: var(--coral); background: var(--coral-bg);
+      padding: 0 4px; border-radius: 4px;
+    }
+    .red-sheet-on .mask-kw {
+      background: var(--coral) !important; color: transparent !important;
+      cursor: pointer; user-select: none;
+    }
+    .red-sheet-on .mask-kw.revealed {
+      background: var(--coral-bg) !important; color: var(--coral) !important;
+    }
+
+    /* ミニシミュレーター */
+    .sim-details {
+      border: 1px solid var(--border); border-radius: 13px;
+      background: var(--surface2); overflow: hidden;
+    }
+    .sim-details summary {
+      padding: 11px 12px; font-size: 12px; font-weight: 900;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    .sim-body { padding: 10px 12px 12px; border-top: 1px solid var(--border); }
+    .sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .sim-field label { display: block; font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .sim-field input, .sim-field select {
+      width: 100%; height: 38px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 0 9px; font-size: 13px; font-weight: 700;
+    }
+    .sim-out {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 700;
+      text-align: center; line-height: 1.6; overflow-x: auto;
+    }
+
+    /* 5択ボタン */
+    .choice-btn {
+      min-height: 54px; width: 100%; text-align: left;
+      padding: 11px 12px; border-radius: 14px;
+      background: var(--surface2); border: 1.5px solid var(--border);
+      color: var(--text); font-size: 13.5px; font-weight: 500; line-height: 1.55;
+      display: flex; align-items: flex-start; gap: 8px; cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .choice-btn:active:not(:disabled) { transform: scale(0.98); }
+    .choice-btn.correct { background: var(--emerald-bg); border-color: var(--emerald); font-weight: 700; }
+    .choice-btn.wrong { background: var(--coral-bg); border-color: var(--coral); font-weight: 700; }
+    .choice-btn.dim { opacity: 0.45; }
+
+    /* モーダル & トースト */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center; padding: 10px;
+    }
+    .modal-sheet {
+      width: 100%; max-width: 424px; max-height: 88dvh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 16px 15px max(18px, var(--sab));
+      animation: slideUp 0.18s ease-out;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .toast {
+      position: fixed; top: calc(58px + var(--sat)); left: 50%; transform: translateX(-50%);
+      z-index: 70; background: var(--text); color: var(--bg);
+      font-size: 12px; font-weight: 900; padding: 8px 16px; border-radius: 999px;
+      box-shadow: var(--shadow); white-space: nowrap;
+    }
+    .hidden { display: none !important; }
+
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot-grad { background: var(--emerald); }
+    .dot-danger { background: var(--coral); }
+    .dot-unknown { background: var(--amber); }
+    .dot-vague { background: var(--cyan); }
+    .dot-none { background: var(--border); }
+
+    /* 印刷プレビュー用（画面内確認） */
+    .preview-paper {
+      background: #fff; color: #000; padding: 12px; border-radius: 12px;
+      font-size: 11px; line-height: 1.45; max-height: 50dvh; overflow-y: auto;
+      border: 1px solid #94A3B8;
+    }
+    .preview-paper .katex { color: #000 !important; font-size: 1em; }
+
+    /* ==================== 4. A4モノクロ印刷専用スタイル ==================== */
+    .print-only { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 9mm; }
+      html, body {
+        background: #FFFFFF !important; color: #000000 !important;
+        font-size: 8.2pt !important; line-height: 1.36 !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .katex, .katex * { color: #000000 !important; }
+      .p-header {
+        border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 7px;
+        display: flex; justify-content: space-between; align-items: flex-end;
+      }
+      .p-sec {
+        background: #000 !important; color: #fff !important;
+        font-weight: 900; font-size: 9pt; padding: 2px 7px; margin: 7px 0 5px;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+      .p-box { border: 1px solid #000; padding: 5px 6px; break-inside: avoid; }
+      .p-calc { border: 1px solid #000; padding: 6px 8px; margin-bottom: 6px; break-inside: avoid; }
+      .p-math { margin: 3px 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== モバイルアプリ本体 ==================== -->
+  <div class="no-print app-shell">
+
+    <!-- 固定ヘッダー -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">専</div>
+        <div>
+          <div class="brand-title">専門統計調査士 最短合格ハック</div>
+          <div class="brand-badges">
+            <span id="hdr-grad" class="hdr-badge ok num">✅ 卒業 0/60</span>
+            <span id="hdr-danger" class="hdr-badge ng num">🔥 誤認 0</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openPrintModal()">🖨️ A4</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" aria-label="テーマ切替">☀️</button>
+      </div>
+    </header>
+
+    <!-- メインビュー -->
+    <main class="app-main">
+      <section id="view-step1"></section>
+      <section id="view-step2" class="hidden"></section>
+      <section id="view-calc" class="hidden"></section>
+      <section id="view-step3" class="hidden"></section>
+    </main>
+
+    <!-- STEP1専用 親指固定アクションバー -->
+    <div id="step1-dock" class="thumb-dock">
+      <div id="step1-dock-inner" class="grid-2"></div>
+    </div>
+
+    <!-- 下部固定4タブバー -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-step1" onclick="switchTab('step1')">
+        <span class="ico">⚡</span><span class="lbl">30分診断</span>
+      </button>
+      <button class="nav-btn" id="nav-step2" onclick="switchTab('step2')">
+        <span class="ico">🔥</span><span class="lbl">穴埋め</span>
+      </button>
+      <button class="nav-btn" id="nav-calc" onclick="switchTab('calc')">
+        <span class="ico">⚾</span><span class="lbl">野球計算</span>
+      </button>
+      <button class="nav-btn" id="nav-step3" onclick="switchTab('step3')">
+        <span class="ico">🎯</span><span class="lbl">5択演習</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 診断サマリーモーダル -->
+  <div id="summary-modal" class="no-print modal-backdrop hidden" onclick="if(event.target===this) closeSummaryModal()">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15px;font-weight:900;">📊 12小分類ヒートマップ＆危険度</h3>
+        <button class="icon-btn" onclick="closeSummaryModal()">✕</button>
+      </div>
+      <div id="summary-modal-body" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- A4モノクロ印刷モーダル -->
+  <div id="print-modal" class="no-print modal-backdrop hidden" onclick="if(event.target===this) closePrintModal()">
+    <div class="modal-sheet">
+      <div class="row" style="margin-bottom:8px;">
+        <h3 style="margin:0;font-size:15px;font-weight:900;">🖨️ A4モノクロ復習プリント</h3>
+        <button class="icon-btn" onclick="closePrintModal()">✕</button>
+      </div>
+      <div class="chip-bar" style="margin-bottom:10px;">
+        <button id="pm-weak" class="chip active" onclick="setPrintMode('weak')">① 🔥自分の穴だけ</button>
+        <button id="pm-calc" class="chip" onclick="setPrintMode('calc')">② ⚾10大計算LaTeX</button>
+        <button id="pm-all" class="chip" onclick="setPrintMode('all')">③ 📘全60論点＋10公式</button>
+      </div>
+      <div id="print-preview-wrap" class="hidden" style="margin-bottom:10px;">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px;">A4モノクロ印刷プレビュー：</div>
+        <div id="print-preview-box" class="preview-paper"></div>
+      </div>
+      <div class="stack">
+        <button class="btn btn-outline-cyan" onclick="togglePrintPreview()" id="btn-toggle-prev">👁️ 印刷プレビューを表示 / 非表示</button>
+        <button class="btn btn-emerald" onclick="execPrint()">🖨️ この内容でA4モノクロ印刷 / PDF保存</button>
+        <button class="btn btn-sm" style="width:100%;color:var(--muted);" onclick="openResetModal()">🗑️ 学習データをすべてリセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div id="reset-modal" class="no-print modal-backdrop hidden" onclick="if(event.target===this) closeResetModal()">
+    <div class="modal-sheet">
+      <h3 style="margin:0 0 6px;font-size:15px;font-weight:900;">学習データをリセットしますか？</h3>
+      <p style="margin:0 0 14px;font-size:12px;color:var(--muted);line-height:1.5;">60論点の仕分け結果、5択演習スコア、タイマーがすべて初期化されます。</p>
+      <div class="grid-2">
+        <button class="btn" onclick="closeResetModal()">キャンセル</button>
+        <button class="btn btn-coral" onclick="confirmReset()">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="no-print toast hidden"></div>
+  <div id="print-area" class="print-only"></div>
+
+<script>
+// =========================================================================
+// 0. KaTeX レンダリングエンジン（フォールバック＆ロード後自動再描画付き）
+// =========================================================================
+function tex(str, displayMode = false) {
+  if (window.katex && typeof window.katex.renderToString === 'function') {
+    try {
+      return window.katex.renderToString(str, { displayMode, throwOnError: false, strict: false });
+    } catch (e) { /* fallback */ }
+  }
+  return displayMode ? `<div class="num" style="font-weight:900;">${str}</div>` : `<span class="num">${str}</span>`;
+}
+
+// 文字列中の $$...$$ (ディスプレイ数式) と $...$ (インライン数式) を KaTeX に変換
+function renderRichText(text) {
+  if (!text) return '';
+  let out = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<div class="math-block">${tex(m.trim(), true)}</div>`);
+  out = out.replace(/\$([^$\n]+?)\$/g, (_, m) => tex(m.trim(), false));
+  return out;
+}
+
+function onKatexLoaded() {
+  if (activeTab === 'step1') renderStep1();
+  if (activeTab === 'step2') renderStep2();
+  if (activeTab === 'calc') { renderCalcTab(); initAllSims(); }
+  if (activeTab === 'step3') renderStep3();
+}
+
+// =========================================================================
+// 1. マスター構造（3大分野 × 12小分類）
+// =========================================================================
+const FIELDS = {
+  1: { name: '分野1：調査企画・実査・法規・管理', short: '企画・実査・法規' },
+  2: { name: '分野2：標本設計・調査票作成', short: '標本・調査票' },
+  3: { name: '分野3：データ分析・推計・多変量・指標', short: '分析・多変量・指標' }
+};
+
+const SUBCATS = [
+  { id:'1-1', f:1, name:'受託・契約・再委託' },
+  { id:'1-2', f:1, name:'品質管理・インスペクション・プリテスト' },
+  { id:'1-3', f:1, name:'調査法別の実査鉄則' },
+  { id:'1-4', f:1, name:'法規・データ整理' },
+  { id:'2-1', f:2, name:'抽出法と精度' },
+  { id:'2-2', f:2, name:'PPS・復元倍率・割当法' },
+  { id:'2-3', f:2, name:'調査票・ワーディング・配列' },
+  { id:'2-4', f:2, name:'誤差・推定量・縦断設計' },
+  { id:'3-1', f:3, name:'記述統計・尺度・分布・クロス表' },
+  { id:'3-2', f:3, name:'回帰分析・検定の読み取り' },
+  { id:'3-3', f:3, name:'多変量解析の使い分け・解釈' },
+  { id:'3-4', f:3, name:'物価指数・時系列・公的統計' }
+];
+
+// =========================================================================
+// 2. STEP1 全60論点（全論点に「常識のワナ」「ひっかけ手口」「0.5秒即決ルール」搭載）
+// =========================================================================
+const POINTS_60 = [
+  // ---------- 1-1 受託・契約・再委託 (5) ----------
+  { id:'P01', f:1, sc:'1-1', q:'業務の一部を再委託した場合、再委託した範囲の業務責任は再委託先が発注者に対して直接負う。', ans:false,
+    wana:'下請けに出した部分なのだから、下請けが直接責任を持つのが筋だと思いがち。',
+    trick:'「再委託先が直接責任を負う旨の了解を得た」と、いかにも丁寧な手続き風に混ぜてくる。',
+    rule:'再委託しても一切の責任は{{元請け（受託者）}}！責任転嫁の記述を見たら0.5秒で✕！' },
+  { id:'P02', f:1, sc:'1-1', q:'受託業務の一部を再委託したいので、落札直後に再委託先の担当者に速やかに発注機関へ挨拶に行くよう指示した。', ans:false,
+    wana:'落札直後に速やかに挨拶へ行くのは、ビジネス礼儀として素晴らしい対応だと思いがち。',
+    trick:'「速やかに挨拶に行かせた」と誠実そうに見せかけて、発注者の事前承認をすっ飛ばす罠。',
+    rule:'再委託は必ず発注者の{{事前了解（承認）}}が先！了解前の挨拶・着手は即✕！' },
+  { id:'P03', f:1, sc:'1-1', q:'契約書の作成にあたり、契約金額に対応する額の収入印紙を自社で用意し、契約書に貼付して提出する。', ans:true,
+    wana:'印紙代は発注者（官公庁）が負担してくれるのでは？と勘違いしがち。',
+    trick:'正しい選択肢の定番。不明瞭条項の契約前確認とセットで出題される。',
+    rule:'契約書には{{収入印紙}}を貼付、不明瞭条項は{{契約前に確認}}＝どちらも○！' },
+  { id:'P04', f:1, sc:'1-1', q:'仕様書にインスペクション（実査監査）の記載がない場合でも、品質確保の観点から発注者に対し提案してよい。', ans:true,
+    wana:'仕様書に書いていない余計なことを提案してはいけないのでは？と思いがち。',
+    trick:'「仕様書にないが提案した」をNG選択肢っぽく見せて引っ掛ける。',
+    rule:'品質向上のための{{仕様書外の提案}}は常に○！勝手に実行せず「提案」なら正解！' },
+  { id:'P05', f:1, sc:'1-1', q:'落札直後に発注官庁の業務担当者を往訪し、作業フローや実施体制の共有と初回打合せの日程打診を行う。', ans:true,
+    wana:'契約書が完全にできるまで発注者へ連絡してはいけないと思いがち。',
+    trick:'再委託先の無断挨拶（✕）と並べて、自社担当者の挨拶・打診（○）を対比させてくる。',
+    rule:'{{自社担当者}}の早期挨拶・体制報告・日程打診は○！（再委託先だけNG）' },
+
+  // ---------- 1-2 品質管理・インスペクション・プリテスト (5) ----------
+  { id:'P06', f:1, sc:'1-2', q:'インスペクションは、担当した調査員本人が自分の回収票の10%以上を検証する。', ans:false,
+    wana:'現場を一番知っている担当調査員本人がチェックするのが効率的だと思いがち。',
+    trick:'「一定の比率で抽出した調査員のみ対象」「集計後に実施」など数字や主語をすり替える。',
+    rule:'インスペクション＝{{第三者}}が・{{全調査員}}を対象に・{{最低10%}}・{{集計前}}に完了！' },
+  { id:'P07', f:1, sc:'1-2', q:'質問数が多いプリテストでは、質問をグループ分割して別々の対象者に割り振って実施してよい。', ans:false,
+    wana:'回答者の負担を減らすために分割してテストするのは親切で合理的だと思いがち。',
+    trick:'「負担軽減のため分割して割り振る」と善意の理由をつけて誘ってくる。',
+    rule:'プリテストは全体の流れと疲労を見るため{{分割NG・全員に全問通し}}！' },
+  { id:'P08', f:1, sc:'1-2', q:'プリテストの調査対象となった人が本調査でも対象となった場合は、学習効果を防ぐため本調査の対象から除外する。', ans:true,
+    wana:'せっかく協力的な人なのだから、本調査にもそのまま回答してもらえばよいと思いがち。',
+    trick:'「本調査にも含めてよい」にすり替えて出題されることがある。',
+    rule:'プリテスト経験者はバイアスが出るため{{本調査から除外}}＝○！' },
+  { id:'P09', f:1, sc:'1-2', q:'本調査と同じ方式でプリテストを実施するのが予算や時間の制約で難しい場合は、プリテストを行わない方がよい。', ans:false,
+    wana:'本番と違う方式でテストしても意味がないからやらない方がマシだと思いがち。',
+    trick:'「同じ方式でできないなら行わないほうがよい」と極端な結論にすり替える。',
+    rule:'プリテストは{{別方式でも実施すべき}}！「行わないほうがよい」は即✕！' },
+  { id:'P10', f:1, sc:'1-2', q:'訪問調査では紛失を防ぐため、調査対象者名簿と回収した調査票を1つの封筒に入れて持ち運ぶよう指導する。', ans:false,
+    wana:'バラバラに持つより1つにまとめた方が紛失しにくくて安全だと思いがち。',
+    trick:'「紛失しないように一つの封筒にまとめる」と親切な理由で騙してくる。',
+    rule:'名簿＋調査票＝個人特定！絶対に{{別々に保管・運搬}}！「1つの封筒」は0.5秒で✕！' },
+
+  // ---------- 1-3 調査法別の実査鉄則 (5) ----------
+  { id:'P11', f:1, sc:'1-3', q:'訪問面接調査で本人不在が続く場合は在宅家族に代理回答を依頼し、自由回答は調査員が重要部分を要約して記入する。', ans:false,
+    wana:'回収率を上げるための代理回答や、読みやすく要約するのは気が利いていると思いがち。',
+    trick:'「電話聴取への切替OK」「わかりやすく解説する」「回答カードを読み上げる」も全部同じ罠。',
+    rule:'面接＝{{代理NG・要約NG（逐語記録）・解説NG（読み直し）・電話切替NG・カードは読み上げない}}！' },
+  { id:'P12', f:1, sc:'1-3', q:'訪問留置調査で対象者から密封された調査票を受領した場合、記入漏れ点検のためその場で開封して確認する。', ans:false,
+    wana:'その場で漏れを確認してあげる方がデータの質が上がって親切だと思いがち。',
+    trick:'「回答漏れのないようその場で開封して疑義を尋ねる」と品質重視風に誘ってくる。',
+    rule:'密封＝「見られたくない」意思表示！{{その場での開封は絶対NG}}！' },
+  { id:'P13', f:1, sc:'1-3', q:'郵送調査の調査票は信書のため宅配便は不可、謝礼は先渡しが高回収率だが、宛先不明返送は「未回答」として処理する。', ans:false,
+    wana:'回答が返ってこなかったのだから「未回答」に分類すればよいと思いがち。',
+    trick:'「ゆうパック等で送付」「文字を小さくしてページ削減」「宛先不明＝未回答」が3大罠。',
+    rule:'郵送＝{{信書便}}・{{謝礼前渡し}}・{{文字縮小NG}}・宛先不明は{{対象外（調査不能）}}！' },
+  { id:'P14', f:1, sc:'1-3', q:'RDD法で抽出した携帯電話番号にURLを送信し、Web画面から回答を得る手法は電話調査法の一種である。', ans:false,
+    wana:'電話番号をRDDで抽出しているのだから「電話調査法」だと思いがち。',
+    trick:'抽出法（RDD）と測定法（Web）を混ぜてくる定番ひっかけ。',
+    rule:'回答画面がWebなら{{Web調査}}！固定電話RDDは{{世帯内無作為抽出}}・携帯は{{地域情報なし}}！' },
+  { id:'P15', f:1, sc:'1-3', q:'パネル調査で脱落者が出た場合、性別・年齢が同じ人を補充すれば偏りは生じず、測定機によるテレビ視聴率は屋外視聴も計測できる。', ans:false,
+    wana:'性別・年齢を揃えれば元通りになるし、最新の測定機なら外でも測れそうだと思いがち。',
+    trick:'「継続可能な人を厳選抽出」「モニターは1社しか登録できない」「スクリーニングは事後検証」も罠。',
+    rule:'パネル＝{{第1波脱落最大・補充でも偏る・厳選NG}}！測定機は{{屋外不可}}！モニターは{{複数社登録可}}！' },
+
+  // ---------- 1-4 法規・データ整理 (5) ----------
+  { id:'P16', f:1, sc:'1-4', q:'国の行政機関が統計法に基づき実施する統計調査には、世論調査などの意識調査も含まれる。', ans:false,
+    wana:'内閣府がやる世論調査も国の統計調査の一種だと思いがち。',
+    trick:'「世論調査も含まれる」とさらっと混ぜてくる。',
+    rule:'統計法＝{{事実の報告}}のみ！{{世論調査は対象外}}！基幹統計調査は{{報告義務あり}}！' },
+  { id:'P17', f:1, sc:'1-4', q:'国の行政機関が統計法に基づき集めた調査票情報には、「行政機関個人情報保護法」が適用される。', ans:false,
+    wana:'国の機関が扱う個人情報なのだから、当然「行政機関個人情報保護法」が適用されると思いがち。',
+    trick:'統計法52条の適用除外を突く、専門統計調査士で最も有名な法律ひっかけ！',
+    rule:'国の統計調査票は統計法第52条で{{行政機関個人情報保護法の適用除外}}（統計法で直接保護）！' },
+  { id:'P18', f:1, sc:'1-4', q:'特定の個人を識別できず復元もできない匿名加工情報は個人情報に該当せず、Web公開済みの個人情報も個人情報保護法の適用対象である。', ans:true,
+    wana:'匿名加工情報も元は個人情報だから保護対象、逆にWeb公開情報は誰でも見られるから対象外と逆に思いがち。',
+    trick:'「匿名加工情報は個人情報とみなされる」「Web公開情報は適用外」の真逆すり替え！',
+    rule:'匿名加工情報＝{{個人情報でない}}！Web公開個人情報＝{{保護法適用対象}}！' },
+  { id:'P19', f:1, sc:'1-4', q:'単一回答（SA）に2つ丸があるときは0.5人分ずつ集計し、意識調査の矛盾回答は訂正または無効とする。', ans:false,
+    wana:'2つ選んだ気持ちを汲んで0.5人分ずつにし、矛盾は論理的におかしいから直すべきと思いがち。',
+    trick:'「0.5人分ずつ」「矛盾回答を訂正」は超定番の即NG肢。',
+    rule:'SAの2つ丸＝{{不明（無効）}}！意識の矛盾＝{{訂正せずそのまま有効}}！' },
+  { id:'P20', f:1, sc:'1-4', q:'データ入力時の記入誤りはベテランオペレータの判断で修正し、JIS6桁コードの末尾はチェックディジットである。', ans:false,
+    wana:'ベテランが気づいた明らかな誤りはその場で直した方が早いと思いがち。',
+    trick:'後半の正しい記述（チェックディジット）と混ぜて、前半の「オペレータ個別判断修正」を隠す。',
+    rule:'オペレータの{{独断修正は絶対NG}}（プログラム一括処理）！2人照合＝{{ベリファイ入力}}！' },
+
+  // ---------- 2-1 抽出法と精度 (5) ----------
+  { id:'P21', f:2, sc:'2-1', q:'単純無作為抽出法は、標本誤差の精度の点で最も望ましい抽出方法である。', ans:false,
+    wana:'一番基本で王道な無作為抽出だから、精度も一番高いに違いないと思いがち。',
+    trick:'「精度の点で最も望ましい」と断定して引っ掛ける（2019年問1の正解肢）。',
+    rule:'精度は{{層化抽出＞単純無作為＞二段抽出}}！単純無作為は「最も望ましい」ではない！' },
+  { id:'P22', f:2, sc:'2-1', q:'大きさ $N$ の母集団から非復元の単純無作為抽出で $n$ 個選ぶとき、任意の1人が選ばれる包含確率は厳密に $n/N$ である。', ans:true,
+    wana:'1回引くたびに母集団が減る（非復元）から、確率は $n/N$ より大きくなるのでは？と勘違いしがち。',
+    trick:'「$n/N$ より大きい」と数式っぽく騙してくる。',
+    rule:'非復元でも包含確率は全員厳密に{{$\\frac{n}{N}$}}！（くじ引きは何番目に引いても同じ確率）' },
+  { id:'P23', f:2, sc:'2-1', q:'層化抽出法で標本誤差を小さくするには、層内分散を小さくし、層間分散ができるだけ大きくなるようにする。', ans:true,
+    wana:'誤差を小さくするなら、層内も層間も「両方小さく」するべきだと思いがち。',
+    trick:'「層間分散をできるだけ小さくする」と1文字だけ入れ替える定番ひっかけ！',
+    rule:'層化＝{{層内を均質（小）・層間を異質（大）}}！比例配分SE $\\le$ 単純無作為SE！' },
+  { id:'P24', f:2, sc:'2-1', q:'二段抽出法で総標本サイズ $n$ が一定のとき、1地点人数を増やして調査地点数 $m$ を減らすほど精度は高くなる。', ans:false,
+    wana:'1つの地域でたくさん聞いた方がしっかり調べられて精度が上がりそうだと思いがち。',
+    trick:'「地点数 $m$ を減らす」「市町村の方が町丁目より精度良」と逆を言ってくる。',
+    rule:'二段抽出は{{地点数 $m$ を増やす}}ほど高精度！第1次単位は小さい{{町丁目}}が有利！' },
+  { id:'P25', f:2, sc:'2-1', q:'集落抽出法は抽出した区域の全数を調査する手法であり、系統抽出法は名簿の並び順に周期性がある場合に偏りが生じやすい。', ans:true,
+    wana:'集落抽出と二段抽出（一部抽出）をごちゃ混ぜにしがち。',
+    trick:'集落＝全員、二段＝さらに抽出、系統＝周期性リスクの3点セット。',
+    rule:'集落抽出＝区域の{{全数調査}}！系統抽出＝{{周期性}}に注意！' },
+
+  // ---------- 2-2 PPS・復元倍率・割当法 (5) ----------
+  { id:'P26', f:2, sc:'2-2', q:'調査地点を世帯数による確率比例抽出（PPS）で選び、各地点から同数抽出すれば、標本の単純平均は母平均の不偏推定量になる。', ans:true,
+    wana:'大きい町ほど選ばれやすいなら不公平になって単純平均は使えないのでは？と思いがち。',
+    trick:'PPS＋各地点同数抽出＝全員の抽出確率がキャンセルされて等しくなる（自己加重）。',
+    rule:'{{PPS＋各地点同数抽出}}＝全員等確率→{{単純平均が不偏推定量}}＝○！' },
+  { id:'P27', f:2, sc:'2-2', q:'系統抽出法を用いる場合、抽出間隔の「逆数」が復元倍率（復元乗数）に該当する。', ans:false,
+    wana:'「復元倍率＝抽出率の逆数」という暗記ワードと「抽出間隔」が脳内で合体して引っ掛かりがち。',
+    trick:'「抽出間隔の逆数が復元倍率」と1語すり替える超悪質ひっかけ！',
+    rule:'抽出率＝$1/$抽出間隔 → 復元倍率は{{抽出間隔そのもの}}！（例：10人おきなら10倍）' },
+  { id:'P28', f:2, sc:'2-2', q:'二段抽出法全体の復元倍率は第1段と第2段の復元倍率の積で求められ、世帯内全員調査（個人視聴率）では世帯員数の乗率は不要である。', ans:true,
+    wana:'世帯人数が違うのだから、個人視聴率でも世帯員数を掛けないとダメだと思いがち。',
+    trick:'「世帯内全員調査なのに世帯員数の推計用乗率が必要」と混ぜてくる（2018年問10）。',
+    rule:'世帯内{{全員調査}}＝乗率不要！世帯から{{1人抽出}}＝世帯員数乗率が必要！二段＝{{積}}！' },
+  { id:'P29', f:2, sc:'2-2', q:'クォータ・サンプリング（割当法）では、偏りを避けるため性・年齢・職業などの属性を細かく割り当てるほどよい。', ans:false,
+    wana:'条件を細かく指定するほど母集団に近づいて正確になると思いがち。',
+    trick:'「偏りを避けるため細かく割り当てるほどよい」と正論っぽく騙してくる。',
+    rule:'割当法で細かすぎると{{該当者が見つからず実査不能}}！「細かくするほどよい」は即✕！' },
+  { id:'P30', f:2, sc:'2-2', q:'量的調査と質的調査のどちらも、母集団を偏りなく代表する標本を確保するよう設計する必要がある。', ans:false,
+    wana:'どんな調査でも偏りなく母集団を代表させるべきだと思いがち。',
+    trick:'「量的調査と質的調査のどちらも」と一括りにして引っ掛ける（2018年問8）。',
+    rule:'母集団代表性が必須なのは{{量的調査}}だけ！{{質的調査}}（グルイン等）は特定層のみでOK！' },
+
+  // ---------- 2-3 調査票・ワーディング・配列 (5) ----------
+  { id:'P31', f:2, sc:'2-3', q:'1つの質問文に2つの論点を混ぜるダブル・バーレル質問や、前の質問が後に影響するキャリー・オーバー効果は避けるべきである。', ans:true,
+    wana:'2つの用語の意味を逆に覚えてしまいがち。',
+    trick:'用語の定義と対策を問う基本問題。',
+    rule:'1問2論点＝{{ダブル・バーレル}}！前問が後問に影響＝{{キャリー・オーバー}}！' },
+  { id:'P32', f:2, sc:'2-3', q:'年収や年齢などの属性質問は調査票の最初に配置し、択一式の選択肢はなるべく多く設けるほど意識を適切に把握できる。', ans:false,
+    wana:'最初にプロフィールを聞き、選択肢は多い方が丁寧に答えられると思いがち。',
+    trick:'「最初に属性質問」「できるだけ多くの選択肢」のダブル罠！',
+    rule:'属性質問は{{最後}}（ファンネル）！選択肢は{{多すぎNG}}・{{排他的}}に！' },
+  { id:'P33', f:2, sc:'2-3', q:'単一選択では選択肢の順序ローテーションが有効だが、マトリクス形式の設問では順序を入れ替える必要はない。', ans:false,
+    wana:'表形式（マトリクス）なら一覧で見えるから順番の影響はないと思いがち。',
+    trick:'「マトリクスでは不要」と例外を作って引っ掛ける。',
+    rule:'順序効果は{{マトリクスでも起きる}}！ローテーション（無作為提示）が有効！' },
+  { id:'P34', f:2, sc:'2-3', q:'自由回答方式（純粋想起）は選択肢を読む手間がないため、プリコード方式（助成想起）よりも回答者の負荷が低い。', ans:false,
+    wana:'長い選択肢を読まなくていい分、自由回答の方が楽なのでは？と思いがち。',
+    trick:'「自由回答の方が負荷が低い」と真逆を言ってくる。',
+    rule:'自由回答（純粋想起）は言語化が必要なため{{高負荷}}！選択式（助成想起）が{{低負荷}}！' },
+  { id:'P35', f:2, sc:'2-3', q:'紙の調査票とWeb調査を併用する場合、条件を揃えるため画面デザインも紙と全く同一にし、Webの質問分岐は回答者に手動操作させる。', ans:false,
+    wana:'比較するなら見た目も操作も紙と完全に同じにすべきだと思いがち。',
+    trick:'「次に進む番号を文章で説明し自分で操作してもらう」（2017年問4の正解肢）。',
+    rule:'紙とWebは{{同一デザインNG}}！Webの分岐はシステムによる{{自動制御}}が鉄則！' },
+
+  // ---------- 2-4 誤差・推定量・縦断設計 (5) ----------
+  { id:'P36', f:2, sc:'2-4', q:'回収率100%の全数調査を行えば、標本誤差だけでなく非標本誤差も一切生じない。', ans:false,
+    wana:'全員から100%回収できたのなら完璧で誤差ゼロだと思いがち。',
+    trick:'「全数調査なら誤差は一切生じない」は最頻出ひっかけ。',
+    rule:'全数調査で標本誤差は0でも、記入・集計ミス等の{{非標本誤差はゼロにならない}}！' },
+  { id:'P37', f:2, sc:'2-4', q:'標本調査における記入誤り・集計誤り・調査漏れ・調査員の説明誤りは、すべて標本誤差に該当する。', ans:false,
+    wana:'標本調査で起きたミスなのだから「標本誤差」だと思いがち。',
+    trick:'「標本調査において〜は標本誤差」と主語で錯覚させる（2019年問11）。',
+    rule:'一部抽出によるブレだけが標本誤差！それ以外のミスは全部{{非標本誤差}}！' },
+  { id:'P38', f:2, sc:'2-4', q:'不偏だが分散が大きい推定量と、偏りがあるが分散が小さい推定量を直接比較する評価指標は「平均2乗誤差（MSE）」である。', ans:true,
+    wana:'標本標準偏差や不偏分散で比較すればよいのでは？と思いがち。',
+    trick:'$\\text{MSE} = \\text{分散} + (\\text{バイアス})^2$ の概念を問う。',
+    rule:'偏りと分散の両方を評価＝{{平均2乗誤差（MSE）}}！' },
+  { id:'P39', f:2, sc:'2-4', q:'訪問面接調査では、世帯を標本抽出する場合よりも、個人を標本抽出する場合の方が面会不能による非標本誤差が発生しやすい。', ans:true,
+    wana:'1人だけ狙う個人抽出の方がターゲットが明確で会いやすいと思いがち。',
+    trick:'世帯なら誰か在宅していれば良いが、個人抽出は「本人限定」なので会えない。',
+    rule:'個人抽出は本人限定のため{{面会不能の非標本誤差が大きい}}＝○！' },
+  { id:'P40', f:2, sc:'2-4', q:'定点調査のうち、毎回すべての対象者を新たに抽出して行う調査を「パネル調査」、同一対象者に繰り返し行う調査を「反復横断調査」という。', ans:false,
+    wana:'名前が似ていてどっちがどっちか混乱しがち。',
+    trick:'パネル調査と反復横断調査（とコホート調査）の定義を逆に入れ替えてくる。',
+    rule:'同一人物を追跡＝{{パネル調査}}！毎回新規抽出＝{{反復横断調査}}！同世代追跡＝{{コホート}}！' },
+
+  // ---------- 3-1 記述統計・尺度・分布・クロス表 (5) ----------
+  { id:'P41', f:3, sc:'3-1', q:'順序尺度は大小関係を有意味に示すことができず、気温(℃)のような間隔尺度でも変動係数（CV）を用いてばらつきを比較できる。', ans:false,
+    wana:'気温(℃)は数字で平均も標準偏差も出せるから、変動係数も計算できると思いがち。',
+    trick:'「順序尺度は大小関係NG」「最高気温(℃)を変動係数で比較」のダブル罠！',
+    rule:'順序尺度＝{{大小関係は有意味}}！変動係数CV＝{{比例尺度のみ}}（気温℃は間隔尺度でNG）！' },
+  { id:'P42', f:3, sc:'3-1', q:'国語の偏差値が50.0以下の生徒の数は、どのような得点分布であっても全生徒数のちょうど1/2である。', ans:false,
+    wana:'偏差値50＝ど真ん中だから、50以下はちょうど半分だと思いがち。',
+    trick:'2017年問21の正解肢。平均値と中央値のすり替え！',
+    rule:'偏差値50＝{{平均値}}！半数は{{中央値}}！非対称分布では1/2にならない！' },
+  { id:'P43', f:3, sc:'3-1', q:'A組とB組で平均点が異なりSDが同じなら合成SDは元より大きくなり、両組の相関係数が同じなら合成後の相関係数も同じ値になる。', ans:false,
+    wana:'両クラスで同じ相関係数なら、合体しても同じ相関係数になるに決まっていると思いがち。',
+    trick:'前半（合成SD）を正しく書いて油断させ、後半の「合成相関係数」で落とす（2018年問30）。',
+    rule:'相関係数が同じでも{{合成後の相関係数は変わり得る}}（シンプソンのパラドックス）！全員同点なら算出不可！' },
+  { id:'P44', f:3, sc:'3-1', q:'ローレンツ曲線は下に凸の折れ線となり、四分位範囲が大きい値をとるほどジニ係数も必ず大きな値をとる。', ans:false,
+    wana:'散らばり（四分位範囲）が大きいほど格差（ジニ係数）も大きいと思いがち。',
+    trick:'「四分位範囲大→ジニ係数大」と直感に訴える罠（2017年問29）。',
+    rule:'{{四分位範囲の大小とジニ係数は直接連動しない}}！ジニ係数は0〜1で低いほど均等！' },
+  { id:'P45', f:3, sc:'3-1', q:'パネル調査の状態変化クロス表では、行合計を100%とした「行%」と列合計を100%とした「列%」は同じ意味を表す。', ans:false,
+    wana:'クロス表のパーセントはどれを読んでも同じ割合だと思いがち。',
+    trick:'「前年無職のうち当年も無職（行%）」と「当年無職のうち前年無職（列%）」を混同させる。',
+    rule:'「〜だった人のうち」の主語が{{分母（100%）}}！行%か列%かを必ず確認！' },
+
+  // ---------- 3-2 回帰分析・検定の読み取り (5) ----------
+  { id:'P46', f:3, sc:'3-2', q:'単回帰分析で決定係数が $R^2 = 0.75$ のとき、相関係数の絶対値は $\\sqrt{0.75} \\approx 0.87$ であり、従属変数の変動の約87%が説明される。', ans:false,
+    wana:'相関係数 0.87 をそのまま「87%説明される」と読んでしまいがち。',
+    trick:'$|r| = \\sqrt{R^2}$ で出した87%を説明割合にすり替える罠（2017年問23）。',
+    rule:'説明割合は{{決定係数 $R^2$（75%）}}！相関係数 $r$（87%）ではない！' },
+  { id:'P47', f:3, sc:'3-2', q:'回帰分析で定数項の標準誤差（SE）が大きい場合、そのことだけから定数項が0である可能性は極めて高いと判断できる。', ans:false,
+    wana:'標準誤差が22.4のように大きいと、ブレが大きすぎて0かもしれないと思いがち。',
+    trick:'SEの絶対値だけ見せて、実は $t = 5.38$ で超有意なケースで引っ掛ける（2018年問29）。',
+    rule:'有意性はSE単独でなく{{ $t = \\text{係数} / \\text{SE}$ }}で判定！$|t| \\ge 2$ なら有意！' },
+  { id:'P48', f:3, sc:'3-2', q:'重回帰分析で独立変数の1つを標準化すると、定数項と回帰係数は変わるが、その変数の $t$ 値・$P$ 値・決定係数 $R^2$ は変わらない。', ans:true,
+    wana:'変数を標準化したら分析結果の $t$ 値も変わってしまうと思いがち。',
+    trick:'「標準化すると $t$ 値が変わる」と引っ掛ける超頻出問題（2017年問22）。',
+    rule:'標準化で変わるのは{{係数と定数項だけ}}！{{$t$ 値・$P$ 値・$R^2$ は絶対不変}}！' },
+  { id:'P49', f:3, sc:'3-2', q:'時系列の重回帰分析でダービン・ワトソン比（DW比）が $0.5$ 程度であれば、残差の系列相関は問題にならない。', ans:false,
+    wana:'0.5という小さい数字を見ると「相関が小さい＝問題ない」と勘違いしがち。',
+    trick:'DW比の基準値「2」を知らない受験生を狙い撃ちする（2017年問22）。',
+    rule:'DW比は{{2付近が良好}}！0付近（0.5）は{{強い正の系列相関あり}}で即アウト！' },
+  { id:'P50', f:3, sc:'3-2', q:'対数線形モデル $\\ln Y = 0.0448X - 76.5$ で $Y$ の単位を億円から万円に変えると、傾き $0.0448$ が変化し定数項は変わらない。', ans:false,
+    wana:'単位を1万倍にしたら、直線の傾きも1万倍に変わりそうだと思いがち。',
+    trick:'対数モデルで「単位変更→傾き変化」と逆を言ってくる（2017年問26）。',
+    rule:'対数線形の単位変更・$X$ 平行移動は{{定数項のみ変化・傾き不変}}！傾きは{{年成長率}}！' },
+
+  // ---------- 3-3 多変量解析の使い分け・解釈 (5) ----------
+  { id:'P51', f:3, sc:'3-3', q:'林の数量化Ⅲ類は、多数の質的な説明変数から1つの量的な基準変数を予測する手法である。', ans:false,
+    wana:'数量化Ⅰ・Ⅱ・Ⅲ類の番号がごちゃ混ぜになりがち。',
+    trick:'Ⅰ類の説明をそのままⅢ類にすり替える定番ひっかけ！',
+    rule:'質的→量的＝{{数量化Ⅰ類}}！質的→質的＝Ⅱ類！外的基準なし質的＝{{数量化Ⅲ類}}！' },
+  { id:'P52', f:3, sc:'3-3', q:'9都市（$n=9$）・8酒類（8変数）の相関行列による主成分分析では、第9主成分まで抽出でき固有値の和は9となる。', ans:false,
+    wana:'データ数が9都市だから、主成分も9個まで出せると思いがち。',
+    trick:'ケース数 $n=9$ と変数数 $8$ をすり替える罠（2018年問33）。',
+    rule:'最大主成分数と固有値の和＝{{変数の数（8）}}！標本数 $n$ ではない！' },
+  { id:'P53', f:3, sc:'3-3', q:'主成分分析では、異なる主成分スコア同士の相関係数は0であり、主成分負荷量はスコアと元変数の相関係数を表す。', ans:true,
+    wana:'主成分負荷量と固有値・寄与率の意味を混同しがち。',
+    trick:'正しい知識の定番選択肢。寄与率＝全変動の説明割合とセットで出る。',
+    rule:'スコア間相関＝{{0}}！負荷量＝{{元変数との相関係数}}！寄与率＝{{説明割合}}！' },
+  { id:'P54', f:3, sc:'3-3', q:'多数の量的説明変数から1つの質的基準変数を予測するには「判別分析」、外的基準なしの量的データ要約には「主成分分析」を用いる。', ans:true,
+    wana:'重回帰（量的→量的）と判別分析（量的→質的）を取り違えがち。',
+    trick:'多変量解析の使い分けマトリクスを問う定番問題。',
+    rule:'量的→量的＝{{重回帰}}（ダミー可）、量的→質的＝{{判別分析}}、基準なし量的＝{{主成分・因子}}！' },
+  { id:'P55', f:3, sc:'3-3', q:'階層的クラスター分析では、最近隣法・最遠隣法・群平均法のどれを使っても、2番目に結合されるペアは常に同じになる。', ans:false,
+    wana:'距離の測り方が少し違うだけで、合体する順番はだいたい同じだと思いがち。',
+    trick:'最遠隣法だけ「最大距離」を見るため結合ペアが変わる（2017年問31）。',
+    rule:'最近隣＝最小、最遠隣＝{{最大}}、群平均＝平均！{{最遠隣法だけ別ペア}}になる罠に注意！' },
+
+  // ---------- 3-4 物価指数・時系列・公的統計 (5) ----------
+  { id:'P56', f:3, sc:'3-4', q:'ラスパイレス物価指数は比較年ウェイトの加重調和平均、パーシェ物価指数は基準年ウェイトの加重算術平均である。', ans:false,
+    wana:'ラスパイレスとパーシェの基準年・比較年が逆になりがち。',
+    trick:'定義を丸ごと入れ替えて出題される（2018年問32）。',
+    rule:'ラスパイレス＝{{基準年・加重算術}}！パーシェ（GDPデフレーター）＝{{比較年・加重調和}}！' },
+  { id:'P57', f:3, sc:'3-4', q:'ある年の季節指数は、景気が悪い年であれば1年間のすべての月において100を下回ることがある。', ans:false,
+    wana:'不況で売上が落ちている年なら、全月100未満になってもおかしくないと思いがち。',
+    trick:'「景気が悪い年」「2016年は全月100未満」とグラフの印象で騙す（2017年問18）。',
+    rule:'季節指数の年間平均は必ず{{100}}！全月100未満は100%あり得ない！' },
+  { id:'P58', f:3, sc:'3-4', q:'季節調整値は原数値より分散が小さく、新データ追加で過去の季節調整値も変化し得るが、原数値の対前年同月比は季節性の影響を受けにくい。', ans:true,
+    wana:'過去のデータは確定済みだから、新データが来ても過去の季節調整値は変わらないと思いがち。',
+    trick:'「過去の季節調整値は変化しない」にすり替える罠。',
+    rule:'新データ追加で{{過去値も変化し得る}}！原数値の{{対前年同月比}}は季節性打ち消し！' },
+  { id:'P59', f:3, sc:'3-4', q:'内閣府の国内総生産（GDP）は毎月・四半期・年ごとに公表されており、GDPデフレーターは「実質GDP÷名目GDP×100」で計算される。', ans:false,
+    wana:'重要な経済指標だから毎月公表され、実質÷名目だったかな？と曖昧になりがち。',
+    trick:'「毎月公表」と「名目・実質の分子分母逆転」のダブル罠！',
+    rule:'GDPは{{毎月なし}}（四半期・年・年度のみ）！デフレーター＝{{名目÷実質×100}}！' },
+  { id:'P60', f:3, sc:'3-4', q:'労働力調査の標準誤差率は推定値が大きいほど小さくなり、通常のPOSデータだけでは顧客個人の購買履歴を追跡できない。', ans:true,
+    wana:'推定値が大きいほど誤差率も大きくなり、POSデータで個人履歴まで追えると思いがち。',
+    trick:'「推定値大→SE率大」「通常POSで個人購買履歴を追跡可能」が定番の誤答。',
+    rule:'推定値大→SE大・{{SE率小}}！個人履歴追跡は{{ID-POS}}（通常POSは不可）！' }
+];
+
+// =========================================================================
+// 3. ⚾ 野球計算：必出10大計算パターン（KaTeX LaTeX公式＋プロ野球翻訳＋ミニシミュレーター）
+// =========================================================================
+const CALC_10 = [
+  {
+    id:'C01', num:'01', title:'比率の標準誤差 $\\text{SE}$ と95%誤差幅', tag:'2017問24・2019問32',
+    stepA:'「$n=2,500$（回収率100%）の単純無作為抽出で母比率を推定するとき、95%信頼度での推定誤差幅は最大何%か？」と出題。比率 $p$ が書かれていないのが定番！',
+    wana:'標準誤差 $\\text{SE}$ を求めただけで満足して $1.96$ 倍を掛け忘れる（または $\\text{SE}$ を問われているのに $1.96$ 倍してしまう）ミスが激増！',
+    stepB:'球団ファン投票の支持率ブレ幅！実力未知の選手（支持率 $p$ 不明）で一番結果がブレるのは「打率5割（$p=0.5$）」のとき（0割や10割はブレない）。最悪の $p=0.5$ を入れて安全見積もり！',
+    texFormula:'\\text{SE} = \\sqrt{\\frac{p(1-p)}{n}}, \\qquad 95\\%\\text{誤差幅} = 1.96 \\times \\sqrt{\\frac{p(1-p)}{n}}',
+    trick:'【電卓3秒ワザ】$p$ 不明なら分子は必ず $0.25$（ルートを外すと $0.5$）！$n=2,500$ なら $\\sqrt{2500}=50 \\Rightarrow \\text{SE}=0.5\\div 50=1\\% \\Rightarrow 95\\%\\text{幅}=\\pm 1.96\\% \\approx 2.0\\%$！',
+    sim:'sim1'
+  },
+  {
+    id:'C02', num:'02', title:'必要最小標本サイズ $n$ の逆算', tag:'2017問27・頻出',
+    stepA:'「賛成割合の推定値の標準誤差を $2.5\\%$ 以下にしたい（回収率100%）。必要な最小標本サイズ $n$ は何人か？」と出題。',
+    wana:'問題文が「標準誤差 $\\text{SE}$ を $2.5\\%$ 以下」なのか「95%誤差幅 $E$ を $2.5\\%$ 以下」なのかを見落とすと、答えが約4倍（$1.96^2 \\approx 3.84$ 倍）ズレて即死！',
+    stepB:'球団応援率のブレ幅を $2.5\\%$ 以内に抑えるには、最低何人の観客に聞けばいいか？誤差幅を半分にしたいなら、必要な観客数は「4倍」に跳ね上がる！',
+    texFormula:'n \\ge \\frac{0.25}{\\text{SE}^2} \\quad (\\text{SE指定}), \\qquad n \\ge \\frac{1.96^2 \\times 0.25}{E^2} \\approx \\frac{0.9604}{E^2} \\quad (95\\%\\text{幅指定})',
+    trick:'【即答マジックナンバー】$\\text{SE} \\le 2.5\\% \\Rightarrow 0.5 \\div 0.025 = 20 \\Rightarrow 20^2 = 400$人！95%幅 $\\le 2.5\\%$ なら $400 \\times 3.84 \\approx 1,537$人！',
+    sim:'sim2'
+  },
+  {
+    id:'C03', num:'03', title:'層化抽出の全体推定値 ＆ 全体標準誤差 $\\text{SE}$', tag:'2017問24・2019問33',
+    stepA:'「東部（人口4万・標本400・賛成320）と西部（人口6万・標本1,600・賛成800）の2層で層化抽出。市全体の賛成率と全体 $\\text{SE}$ は？」と連問で出題。',
+    wana:'アンケート人数（400人と1,600人）で単純合算（$1120/2000=56\\%$）してしまう大惨事！さらに全体 $\\text{SE}$ で重み $W_h$ を2乗し忘れるワナ！',
+    stepB:'セ・リーグ（ファン400万）とパ・リーグ（ファン600万）でアンケート人数がバラバラ。球界全体の支持率は、アンケート人数じゃなく「ファン総数の比率 $W_h$（0.4と0.6）」で重み付け！分散には $W_h^2$ を掛ける！',
+    texFormula:'\\hat{p}_{\\text{全体}} = \\sum_{h} W_h \\hat{p}_h = \\frac{N_1 \\hat{p}_1 + N_2 \\hat{p}_2}{N_1 + N_2}, \\qquad \\text{SE}_{\\text{全体}} = \\sqrt{\\sum_{h} W_h^2 \\frac{\\hat{p}_h(1-\\hat{p}_h)}{n_h}}',
+    trick:'【電卓3秒ワザ】必ず「母集団人口 $N$」の比率 $W_1, W_2$ を最初に出す！$\\text{SE}_{\\text{全体}}$ は各層の $\\text{SE}^2$ に $W_h^2$ を掛けて足して最後に $\\sqrt{}$！',
+    sim:'sim3'
+  },
+  {
+    id:'C04', num:'04', title:'ネイマンの最適割当', tag:'2019問5・定番',
+    stepA:'「3つの層（A, B, C）のサイズ比と『層分散 $\\sigma_h^2$』（または標準偏差）が与えられ、割当標本サイズが最大・最小になる層はどれか？」と出題。',
+    wana:'最大のワナ！問題表に「層分散 $\\sigma_h^2$」が書かれているのに、そのままサイズ $N_h$ と掛けてしまい大敗！必ずルートを取って標準偏差 $\\sigma_h$ に戻せ！平均値はダミー情報！',
+    stepB:'限られたプロ野球スカウトを東・中・西地区に配分する作戦！「部員数（$N_h$）が多く」かつ「選手の実力のバラつき（標準偏差 $\\sigma_h$）が大きい」地区に多く送る！全員同じ実力（$\\sigma=0$）なら1人見れば十分！',
+    texFormula:'n_h \\propto N_h \\sigma_h = W_h \\sqrt{\\sigma_h^2}',
+    trick:'【電卓3秒ワザ】表の列名が「分散」なら即 $\\sqrt{}$ を押して $\\sigma$ に変換 → $N_h \\times \\sigma_h$ の大小を比べるだけ！',
+    sim:'sim4'
+  },
+  {
+    id:'C05', num:'05', title:'2つの母比率の差の検定統計量 $Z$', tag:'2017問25・2018問34',
+    stepA:'「60歳未満（$n_1=300, \\hat{p}_1=0.5$）と60歳以上（$n_2=500, \\hat{p}_2=0.4$）の利用率の差を検定する $Z$ の式を選べ」と立式選択で出題。',
+    wana:'①分母で標本数 $n$ ではなく「該当人数 $x$（150や200）」で割る選択肢に騙される！②選択肢に「プール比率 $\\hat{p}^*$ 型」と「各群独立分散型」の2パターンがあり焦る！',
+    stepB:'20代ファンと60代ファンの球場来場率に本当に差があるのか？「差 $\\div$ 合成ブレ幅」！必ず「全調査人数（全打席数 $n$）」で割っている式を選べ！',
+    texFormula:'Z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}^*(1-\\hat{p}^*)\\left(\\frac{1}{n_1}+\\frac{1}{n_2}\\right)}} \\quad \\text{または} \\quad Z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}}',
+    trick:'【0.5秒見抜き】分子が $(\\hat{p}_1 - \\hat{p}_2)$ で、分母のルートの中に $\\frac{1}{n_1}$ と $\\frac{1}{n_2}$ が足し算で入っている式が正解！$|Z| \\ge 1.96$ なら5%有意！',
+    sim:'sim5'
+  },
+  {
+    id:'C06', num:'06', title:'回帰分析（$t$ 値・$r$ と $R^2$・対数線形 $\\ln Y = \\alpha + \\beta X$）', tag:'2017問22,26・2018問29',
+    stepA:'「決定係数 $R^2=0.5132$ の相関係数は？」「定数項の $\\text{SE}=22.4, t=5.38$ は有意か？」「$\\ln Y = 0.0448X - 76.5$ の傾きの意味と単位変更の影響は？」と毎年出題。',
+    wana:'①単回帰で「説明割合は $r$（$\\sqrt{R^2}$）」と引っ掛ける→正解は $R^2$！②$\\text{SE}$ が大きいだけで「0の可能性高」と騙す→必ず $t$ 値で見る！③対数線形の $\\beta$ を「定額増」と勘違い！',
+    stepB:'年俸 $X$ と本塁打 $Y$ の関係式。$t$ 値は「成績 $\\div$ ブレ幅」で絶対値が2以上なら本物！対数線形 $\\ln Y = \\alpha + \\beta X$ の $\\beta$ は「年ごとの成長率（%）」であり、単位を変えても傾きはビクともしない！',
+    texFormula:'t = \\frac{\\hat{\\beta}}{\\text{SE}(\\hat{\\beta})}, \\quad |r| = \\sqrt{R^2}, \\quad \\ln Y = \\alpha + \\beta X \\Rightarrow \\text{年成長率} \\approx \\beta \\times 100\\%',
+    trick:'【3大即決】①単回帰は $|r|=\\sqrt{R^2}$、説明割合は $R^2$。②独立変数の標準化で $t$ 値・$P$ 値・$R^2$ は不変。③対数線形の単位変更・$X$ 平行移動は定数項のみ変化！',
+    sim:'sim6'
+  },
+  {
+    id:'C07', num:'07', title:'物価指数（ラスパイレス算式 vs パーシェ算式）', tag:'2018問32',
+    stepA:'「2010年（基準年）と2015年（比較年）の商品A・Bの価格と支出金額の表から、ラスパイレス算式とパーシェ算式の組合せを選べ」と出題。',
+    wana:'基準年ウェイト $w_{i0}$ と比較年ウェイト $w_{i1}$ を取り違え、さらにパーシェの分母が「逆数（加重調和平均）」になる形を見失う！',
+    stepB:'球場グルメ「ビール＆弁当」の値上がりチェック！ラスパイレスは「昔（基準年）の購入割合」で普通の加重平均、パーシェは「今（比較年）の購入割合」で分母に逆数が来る加重調和平均！',
+    texFormula:'I_L = \\frac{\\sum (p_{i1}/p_{i0}) w_{i0}}{\\sum w_{i0}}, \\qquad I_P = \\frac{\\sum w_{i1}}{\\sum w_{i1} / (p_{i1}/p_{i0})}',
+    trick:'【0.5秒見分け】支出額が「昔（基準年）」で普通の掛け算＝ラスパイレス！支出額が「今（比較年）」で分母に $(p_{i0}/p_{i1})$ が来ている＝パーシェ（GDPデフレーター）！',
+    sim:'sim7'
+  },
+  {
+    id:'C08', num:'08', title:'偏差値 ＆「外れデータ2名除外」後の平均・標準偏差修正', tag:'2018問27・2019問30',
+    stepA:'「22名の平均62点・SD 6.4点から、他専攻2名（70点・74点）を除いた20名の平均と標準偏差は？」と2年連続出題の超頻出計算！',
+    wana:'元の分散から2人の「偏差の2乗」だけを引いてしまうと平均値ズレでアウト！必ず「2乗の和 $\\sum x^2$」を経由するのが絶対ミスらない鉄則！',
+    stepB:'打撃テスト22人の結果から、実は混ざっていた投手2人を抜いた20人の平均とバラつきを再計算！全員の「2乗の合計スコア $\\sum x^2$」を一度復活させ、投手2人の2乗を引いてから新分散を出す！',
+    texFormula:'T = \\frac{x - \\bar{x}}{s} \\times 10 + 50, \\quad \\sum x^2 = N(s^2 + \\bar{x}^2), \\quad s_{\\text{新}} = \\sqrt{\\frac{\\sum x_{\\text{新}}^2}{N_{\\text{新}}} - \\bar{x}_{\\text{新}}^2}',
+    trick:'【電卓3ステップ】① $N(s^2+\\bar{x}^2)$ で元の $\\sum x^2$ を出す → ② 除外2名の2乗を引く（追加なら足す） → ③ 新人数で割り、新平均の2乗を引いて $\\sqrt{}$！',
+    sim:'sim8'
+  },
+  {
+    id:'C09', num:'09', title:'階層的クラスター分析（最近隣・最遠隣・群平均の2番目結合）', tag:'2017問31',
+    stepA:'「4大都市圏（関東・中京・近畿・福岡）の距離行列から、最近隣法・最遠隣法・群平均法で2番目に結合されるペアはどれか？」と出題。',
+    wana:'「どの方法でも2番目は関東とくっつくでしょ」と思い込むと、最遠隣法だけ「近畿」とくっつく定番ひっかけに一発で沈む！',
+    stepB:'4球団のチームカラー距離表から仲良しグループを順番に合体！1番近い2球団（中京＆福岡）が合体した後、次の合体は「一番近い選手（最近隣）」「一番遠い選手（最遠隣）」「平均（群平均）」のどれを見るかで結果が変わる！',
+    texFormula:'d_{\\min}(C_1,k)=\\min(d_{ak},d_{bk}), \\quad d_{\\max}(C_1,k)=\\max(d_{ak},d_{bk}), \\quad d_{\\text{avg}}(C_1,k)=\\frac{d_{ak}+d_{bk}}{2}',
+    trick:'【解法2ステップ】①最小ペアを結合 → ②残り各群との距離を min / max / avg で出し、最小の組が2番目に結合！（最遠隣法だけ逆転しやすい！）',
+    sim:'sim9'
+  },
+  {
+    id:'C10', num:'10', title:'年平均成長率（幾何平均 CAGR）＆ 二段抽出の標準誤差構造', tag:'2018問1,28',
+    stepA:'①「4年間で836万人→2,404万人の年平均増加率は？」②「総標本サイズ $n=3,600$ 一定の二段抽出で、地点数 $m$ を100→120に増やすと精度はどうなるか？」と出題。',
+    wana:'① $(2404/836 - 1)\\div 4$ の単利（算術平均）計算は即死！②「1地点の人数が減るから精度が落ちる」と逆を思い込む罠！',
+    stepB:'①4年間で球団観客動員が2.88倍になったときの1年あたり複利伸び率＝4乗根！②全国アンケートは同じ3,600人でも、1球場360人×10球場より、1球場36人×100球場（$m$ を増やす）の方が誤差が小さい！',
+    texFormula:'g = \\left(\\frac{Y_t}{Y_0}\\right)^{\\frac{1}{t}} - 1, \\qquad \\sigma_{\\text{SE}} = \\sqrt{\\frac{\\sigma_b^2}{m} + \\frac{\\sigma_w^2}{n}}',
+    trick:'【電卓ワザ】4年間の幾何平均（4乗根）は「期末 $\\div$ 期首」を出して電卓の $\\sqrt{}$ キーを【2回】押して $1$ を引くだけ！二段抽出は分母 $m$ を増やすほど高精度！',
+    sim:'sim10'
+  }
+];
+
+// =========================================================================
+// 4. STEP3 本番5択演習 24問（分野1:8問 / 分野2:8問 / 分野3・計算:8問）
+// =========================================================================
+const EXAM_24 = [
+  // ---------- 分野1 (8問) ----------
+  { id:'E01', f:1, sc:'1-1', calc:false,
+    q:'官公庁から統計調査を受託した調査会社の担当者の対応として、適切でないものを一つ選びなさい。',
+    choices:[
+      '落札直後に発注官庁の業務担当者を往訪し、受託の挨拶と初回打合せの日程打診を行った。',
+      '受託業務の一部を再委託したいので、落札直後に再委託先の担当者に速やかに発注機関へ挨拶に行くよう指示した。',
+      'インスペクションの実施は仕様書に記載がないが、品質確保の観点から発注者に対し提案した。',
+      '契約書案の中に不明瞭な条項があったため、契約締結前に発注者の契約担当者へ確認した。',
+      '契約金額に応じた額の収入印紙を自社で用意し、契約書に貼付して提出した。'
+    ],
+    ans:1,
+    wana:'「速やかに挨拶に行かせる」のはビジネス礼儀として良さそうに見える。',
+    trick:'発注者の事前承認なしに再委託先を動かす典型NG（2017年問1）。',
+    rule:'再委託は必ず発注者の事前了解が先！了解前の挨拶・着手は0.5秒で✕！',
+    exps:['○ 自社担当者の早期挨拶・打診は適切。','✕ 再委託は事前了解が必須。了解前に挨拶に行かせるのは不適切。','○ 品質向上の仕様書外提案は適切。','○ 契約前確認は必須。','○ 印紙貼付は適切。']
+  },
+  { id:'E02', f:1, sc:'1-2', calc:false,
+    q:'訪問留置調査における調査票の内容に対する疑義照会および品質管理について、適切でないものを一つ選びなさい。',
+    choices:[
+      '回答依頼時に、回収後の点検で不明点があれば疑義照会する可能性があることを事前に伝える。',
+      '疑義照会は調査期間中に行うのが望ましいが、集計段階のデータチェックで発見された場合は事後的に照会することもある。',
+      '調査対象者から密封された調査票を受領した場合、回答漏れがないようその場で開封して点検する。',
+      '調査員によるばらつきを防ぐため、疑義照会の方法を調査員用マニュアルに明記する。',
+      'どの対象者にどのような疑義照会を実施したか、個別に記録して残すよう指導する。'
+    ],
+    ans:2,
+    wana:'その場で漏れを確認してあげる方が丁寧で品質が上がると思いがち。',
+    trick:'密封提出された調査票をその場で開封させる（2017年問3）。',
+    rule:'密封＝「見られたくない」意思表示！その場での開封は絶対NG！',
+    exps:['○ 事前告知は必要。','○ 事後照会もあり得る。','✕ 密封票はその場で開封してはならない。','○ マニュアル統一は必須。','○ 記録保存は品質管理上必要。']
+  },
+  { id:'E03', f:1, sc:'1-2', calc:false,
+    q:'本調査の前に実施するプリテストおよびインスペクションに関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      'プリテストは多様な回答の出方を確認するため、特定の属性に偏らず多様な属性を対象に含める。',
+      'プリテストの調査対象となった人は、本調査の回答に影響する恐れがあるため本調査の対象から除外する。',
+      '本調査と同じ方式でプリテストを実施するのが困難な場合は、別方式で実施するよりも行わない方がよい。',
+      'インスペクションは担当調査員とは別の第三者が、回収数の最低10%以上を集計前に検証する。',
+      'クォータ・サンプリングの初票点検は、熟練者を含むすべての調査員に対して実施する。'
+    ],
+    ans:2,
+    wana:'本番と違う方式でテストしても意味がないからやらない方がよいと思いがち。',
+    trick:'「別方式でやるなら行わないほうがよい」と極端に言い切る罠（2017年問13）。',
+    rule:'プリテストは別方式でも実施すべき！「行わないほうがよい」は即✕！',
+    exps:['○ 多様な属性が望ましい。','○ 学習バイアス防止のため除外。','✕ 別方式でも誤植や分かりにくさを発見できるため実施すべき。','○ 第三者・10%以上・集計前が鉄則。','○ 全員実施が望ましい。']
+  },
+  { id:'E04', f:1, sc:'1-3', calc:false,
+    q:'訪問面接調査および郵送調査の実務上の留意点に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '訪問面接で対象者が質問の意味を理解できないときは、解説せずもう一度ゆっくり読み上げる。',
+      '訪問調査では紛失・盗難時の個人特定を防ぐため、対象者名簿と回収調査票を別々に保管・運搬する。',
+      '郵送調査の調査票は信書に該当するため、宅配便や荷物便ではなく郵便・信書便で発送する。',
+      '郵送調査の謝礼は、回答後に送る後渡しより調査票に同封する先渡しの方が高回収率が期待できる。',
+      '郵送した調査票が宛先不明により返送されてきた場合、その対象者は「未回答」として処理する。'
+    ],
+    ans:4,
+    wana:'回答が返ってこなかったのだから「未回答」にすればよいと思いがち。',
+    trick:'「宛先不明返送＝未回答」と分類をすり替える（2017年問16）。',
+    rule:'宛先不明は未回答ではなく「調査不能（対象外）」処理！',
+    exps:['○ 解説せず読み直しのみ。','○ 分離保管が鉄則。','○ 信書なので荷物便NG。','○ 先渡しが高回収率。','✕ 宛先不明は「対象外（調査不能）」として処理する。']
+  },
+  { id:'E05', f:1, sc:'1-3', calc:false,
+    q:'電話RDD調査およびインターネット調査の品質向上策に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '設問数が多いWeb調査では、途中で回答を一時保存できる機能を設け再開できるようにする。',
+      '回答所要時間が極端に短い対象者は、不正確な回答の恐れがあるため除外を検討する。',
+      'Web調査で回答内容により質問が分岐する場合、次に進む番号を文章で示し回答者自身に操作してもらう。',
+      '携帯電話番号には地域情報が含まれないため、携帯RDD単独では小選挙区調査に不向きである。',
+      '固定電話RDDでは最初に出た人にそのまま聞かず、誕生日法等で世帯内から無作為抽出する。'
+    ],
+    ans:2,
+    wana:'紙の調査票と同じように「問5へお進みください」と書けば親切だと思いがち。',
+    trick:'Web調査の最大の強みである自動分岐を否定する（2017年問4）。',
+    rule:'Web調査の分岐は必ずシステムによる「自動制御」！手動誘導は即✕！',
+    exps:['○ 離脱防止に有効。','○ パラデータによる品質チェック。','✕ システムによる自動分岐制御を用いるべき。','○ 地域特定不可のため不向き。','○ 世帯内無作為抽出が必須。']
+  },
+  { id:'E06', f:1, sc:'1-3', calc:false,
+    q:'パネル調査・機械測定によるテレビ視聴率調査およびスクリーニング調査に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      'パネル調査の欠落率（パネルの消耗）は一般に第1波時点が最も高く、回を重ねるほど低下する。',
+      'パネル調査で脱落者が出た場合、性別・年齢が同じ人を補充すれば調査結果に偏りは生じない。',
+      '測定機による世帯テレビ視聴率調査では、スポーツバーなどの屋外視聴は計測できない。',
+      'スクリーニング調査は、本調査の条件に合致する対象者を事前に絞り込むための予備調査である。',
+      'Web調査モニターは複数のパネル管理会社に登録することが可能であり、1社限定ではない。'
+    ],
+    ans:1,
+    wana:'性別と年齢が同じ人に入れ替えれば元の標本と変わらなくなると思いがち。',
+    trick:'「同属性補充で偏りは生じない」と言い切る定番罠（2018年問15）。',
+    rule:'脱落者は未観測の特性が異なるため、同属性補充でも偏りは防げない！',
+    exps:['○ 第1波の脱落率が最大。','✕ 性別・年齢が同じでも価値観や行動が異なるため偏りが生じ得る。','○ 世帯設置機のため屋外不可。','○ 本調査前の絞り込み。','○ 複数社登録可。']
+  },
+  { id:'E07', f:1, sc:'1-4', calc:false,
+    q:'統計法および個人情報保護法・GDPRに関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '統計法にいう統計調査には、世論調査のように主として意見・意識を調査するものは含まれない。',
+      '基幹統計調査には報告義務があり、調査票情報は公益性があれば研究等の二次利用ができる。',
+      '国の統計調査で集めた調査票情報の取扱いには、「行政機関個人情報保護法」が適用される。',
+      '特定の個人を識別できず復元もできない匿名加工情報は、個人情報保護法上の個人情報ではない。',
+      'Web上で一般に公開されている個人情報であっても、個人情報保護法の制約が適用される。'
+    ],
+    ans:2,
+    wana:'国の機関が持つ個人情報だから「行政機関個人情報保護法」が適用されると思いがち。',
+    trick:'統計法第52条の適用除外を突く最頻出法律問題（2018年問5）。',
+    rule:'国の統計調査票＝行政機関個人情報保護法の「適用除外」（統計法で直接保護）！',
+    exps:['○ 事実の報告のみ対象。','○ 報告義務・二次利用可。','✕ 統計法第52条により適用除外。','○ 復元不可のため個人情報でない。','○ 公開情報にも適用される。']
+  },
+  { id:'E08', f:1, sc:'1-4', calc:false,
+    q:'回収した調査票のデータ整理・入力・コーディングに関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      'データ入力時の記入誤りをオペレータが発見した場合、その場でオペレータの判断により修正して入力する。',
+      'JISの6桁地域コードの末尾（6桁目）はチェックディジットであり、入力誤りを検出できる。',
+      '2人のオペレータが別々に入力して照合する手法はベリファイ入力と呼ばれ、入力ミス防止に有効である。',
+      '単一回答（SA）に2つの選択肢が選ばれている場合は、0.5人分ずつとせず「不明（無効）」として処理する。',
+      '意識調査で2つの質問の回答が矛盾していても、訂正せずそのまま有効として集計する。'
+    ],
+    ans:0,
+    wana:'明らかな書き間違いをオペレータが気を利かせて直すのは親切だと思いがち。',
+    trick:'「オペレータの個別判断で修正」（2017年問2の正解肢）。',
+    rule:'記入誤りはオペレータ独断NG！一貫したルール・プログラムで一括処理！',
+    exps:['✕ オペレータの個別判断で修正してはならない。','○ チェックディジットの仕組み。','○ ベリファイ入力の定義。','○ 0.5人分処理はNG。','○ 意識の揺れはそのまま有効。']
+  },
+
+  // ---------- 分野2 (8問) ----------
+  { id:'E09', f:2, sc:'2-1', calc:false,
+    q:'確率標本抽出法の特徴と精度に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '単純無作為抽出法は、標本誤差の精度の点で最も望ましい抽出方法である。',
+      '大きさ $N$ の母集団から非復元の単純無作為抽出で $n$ 個選ぶとき、任意の1人の包含確率は厳密に $n/N$ である。',
+      '層化抽出法で標本誤差を小さくするには、層内分散を小さく、層間分散を大きくする。',
+      '比例配分の層化無作為抽出の標準誤差は、同じ標本サイズの単純無作為抽出の標準誤差以下となる。',
+      '二段抽出法は一段抽出法に比べて一般に標本誤差が大きくなり、調査精度は低下する。'
+    ],
+    ans:0,
+    wana:'一番基本の抽出法だから精度も一番高いと思いがち。',
+    trick:'「単純無作為抽出が精度最高」と言い切る（2019年問1）。',
+    rule:'精度は「層化抽出＞単純無作為＞二段抽出」！単純無作為は最高ではない！',
+    exps:['✕ 精度面では層化抽出法の方が高い。','○ 非復元でも厳密に n/N。','○ 層内均質・層間異質が鉄則。','○ 比例配分の性質。','○ 多段抽出は一般に精度低下。']
+  },
+  { id:'E10', f:2, sc:'2-1', calc:false,
+    q:'全国規模の二段無作為抽出法における標本設計の方針として、適切でないものを一つ選びなさい。',
+    choices:[
+      '第1次抽出単位は、結果精度の観点から大きい市町村よりも小さい町丁目の方が望ましい。',
+      '総標本サイズ $n=3,600$ が一定のとき、調査地点数 $m$ を100から120に増やし1地点人数を36人から30人に減らすと精度が上がる。',
+      '調査地点の層化は、調査結果として重要な項目に最も関連の強い指標を用いて行う。',
+      '調査地点の層化を行う場合、全国の標本誤差を小さくするには、層化指標の「層間分散」をできるだけ小さくする。',
+      '住民基本台帳からの対象者抽出は、母集団の乖離を防ぐため調査基準日にできるだけ近い期日に行う。'
+    ],
+    ans:3,
+    wana:'誤差を小さくしたいのだから「層間分散も小さく」すればよいと思いがち。',
+    trick:'「層間分散を小さくする」の1語すり替え（2017年問11）。',
+    rule:'層化＝層内分散を「小」、層間分散を「大」！',
+    exps:['○ 小さい町丁目の方が多様性が出て高精度。','○ 地点数 m を増やすほど SE 縮小。','○ 重要項目と相関が強い指標で層化。','✕ 層間分散は「大きく」する。','○ 基準日に近い台帳が望ましい。']
+  },
+  { id:'E11', f:2, sc:'2-2', calc:false,
+    q:'確率比例抽出（PPS）・系統抽出・復元倍率・集落抽出に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '調査地点を世帯数比例のPPSで選び各地点から同数抽出すれば、標本の単純平均が母平均の不偏推定量になる。',
+      '系統抽出法を用いる場合、抽出間隔の「逆数」が復元倍率（復元乗数）に該当する。',
+      '二段抽出法全体の復元倍率は、第1段の復元倍率と第2段の復元倍率の積で求められる。',
+      '世帯を等確率抽出し世帯内4歳以上全員を調査する個人別視聴率（集落抽出）では、世帯員数の推計用乗率は不要である。',
+      '世帯を等確率抽出した後に世帯内から1人だけを無作為抽出する場合は、世帯員数による重み付けが必要である。'
+    ],
+    ans:1,
+    wana:'「復元倍率＝抽出率の逆数」の記憶から「抽出間隔の逆数」に飛びつきがち。',
+    trick:'「抽出間隔の逆数」とすり替える定番罠！',
+    rule:'系統抽出の復元倍率は「抽出間隔そのもの」（逆数ではない）！',
+    exps:['○ 自己加重（全員等確率）。','✕ 抽出率＝1/抽出間隔なので、復元倍率は「抽出間隔そのもの」。','○ 各段の倍率の積。','○ 全員調査なら全員等確率で乗率不要。','○ 1人抽出なら世帯員数でウェイトバック必須。']
+  },
+  { id:'E12', f:2, sc:'2-2', calc:false,
+    q:'クォータ・サンプリング（割当法）および量的調査・質的調査に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      'クォータ・サンプリングで性・年齢・職業などの属性を過剰に細かく割り当てると、該当者が見つからず実査困難になる。',
+      '量的調査と質的調査のどちらも、母集団を偏りなく代表する標本を確保するよう設計する必要がある。',
+      '量的調査では、調査対象者全員に対して共通の調査票を用い画一的な条件で調査を行う。',
+      '量的調査の調査票を作成する前に、質問の概念を明確にするため質的調査を行うことがある。',
+      '質的調査（デプスインタビュー等）では、相手の反応を見て調査目的の範囲内で臨機応変に質問してよい。'
+    ],
+    ans:1,
+    wana:'どんな調査でも母集団を代表させるのが基本だと思いがち。',
+    trick:'「量的と質的のどちらも代表標本が必要」（2018年問8）。',
+    rule:'母集団代表性が必須なのは「量的調査」だけ！質的調査は特定層のみでOK！',
+    exps:['○ 細かすぎるとセルが埋まらず実査不能。','✕ 質的調査は必ずしも母集団を代表する標本である必要はない。','○ 画一条件が原則。','○ 予備的な探索に有効。','○ 臨機応変な深掘りが強み。']
+  },
+  { id:'E13', f:2, sc:'2-3', calc:false,
+    q:'意識調査における調査票・選択肢の設計に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      'プリコード（選択）方式は自由回答方式に比べて、回答者の時間的・心理的負担が少なくて済む。',
+      '多岐にわたる意識内容を択一式で尋ねる場合、できるだけ多くの選択肢を設けるほど意識を適切に把握できる。',
+      '択一式の質問では、選択肢が互いに重複しないよう排他的（MECE）に設定する必要がある。',
+      '1つの質問文に2つの異なる論点を混ぜるダブル・バーレル質問は避けるべきである。',
+      '年収や年齢などの属性質問は、回答者の警戒心を避けるため調査票の最後に配置する。'
+    ],
+    ans:1,
+    wana:'選択肢が多いほど細かい本音が拾えて良さそうだと思いがち。',
+    trick:'「できるだけ多くの選択肢を設ける」（2017年問14）。',
+    rule:'選択肢は多すぎNG（初頭・親近効果や負担増を招く）！',
+    exps:['○ 選択式の方が低負荷。','✕ 選択肢が多すぎると把握困難・順序バイアス増で質が低下する。','○ 排他的・網羅的に設計。','○ 二重質問はNG。','○ 最後に配置（ファンネル）。']
+  },
+  { id:'E14', f:2, sc:'2-4', calc:false,
+    q:'統計調査における「標本誤差」と「非標本誤差」に関する記述として、適切なものを一つ選びなさい。',
+    choices:[
+      '回収率100%の全数調査を行えば、標本誤差も非標本誤差も一切生じない。',
+      '標本調査において、調査票の審査を行って発見した記入誤りは標本誤差に該当する。',
+      '調査対象による記入誤りや調査実施者による集計誤りは、非標本誤差に該当する。',
+      '標本調査において、調査対象の調査漏れや対象外を調査する誤りは標本誤差に該当する。',
+      '調査員が誤った説明をすることで生じる回答の誤りは、標本誤差と非標本誤差のいずれにも該当しない。'
+    ],
+    ans:2,
+    wana:'標本調査で起きたミスは「標本誤差」だと思いがち。',
+    trick:'「適切なものを1つ選べ」＋全数調査誤差ゼロ罠（2019年問11）。',
+    rule:'一部抽出によるブレだけが標本誤差！それ以外のミスは全部「非標本誤差」！',
+    exps:['✕ 全数調査でも非標本誤差は発生する。','✕ 記入誤りは非標本誤差。','○ 記入誤り・集計誤りは非標本誤差。','✕ 調査漏れ・対象外調査は非標本誤差。','✕ 調査員バイアスは非標本誤差。']
+  },
+  { id:'E15', f:2, sc:'2-4', calc:false,
+    q:'定点調査（パネル調査・反復横断調査）および推定量の評価に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '同じ対象者に繰り返し協力を依頼して調査を行う方式をパネル調査、毎回すべて新規抽出する方式を反復横断調査という。',
+      '不偏だが分散が大きい推定量と、偏りがあるが分散が小さい推定量を直接比較する指標は平均2乗誤差（MSE）である。',
+      '個人を標本抽出する訪問面接調査は、世帯を標本抽出する場合より面会不能による非標本誤差が発生しやすい。',
+      'パネル調査では、計画標本の中から継続して追跡可能な調査対象者をあらかじめ厳選して実施しなければならない。',
+      'パネル調査では、時間的に変動しない個人属性を調査内で取得しなくともその影響を統制できるメリットがある。'
+    ],
+    ans:3,
+    wana:'途中で脱落されると困るから、続けられそうな人を厳選すべきだと思いがち。',
+    trick:'「継続可能な対象者を厳選する」（2019年問15）。',
+    rule:'ベースパネルは厳選NG（偏る）！ランダム抽出が絶対鉄則！',
+    exps:['○ 定義通り。','○ MSE＝分散＋バイアス²。','○ 本人限定のため面会不能が多い。','✕ 継続可能な人だけ有意抽出すると偏りが生じるためランダム抽出が必須。','○ 観察できない異質性の統制が可能。']
+  },
+  { id:'E16', f:2, sc:'2-2', calc:true,
+    q:'【計算：ネイマン割当】層化無作為抽出でネイマンの最適割当を行う。母集団3層のサイズと「層分散 $\\sigma_h^2$」が以下のとき、割当標本サイズが最大と最小の層の組合せはどれか。\n・層A：サイズ 300万、分散 $\\sigma_A^2 = 324$\n・層B：サイズ 400万、分散 $\\sigma_B^2 = 100$\n・層C：サイズ 400万、分散 $\\sigma_C^2 = 225$',
+    choices:['最大がA、最小がB','最大がA、最小がC','最大がB、最小がA','最大がC、最小がB','最大がB、最小がC'],
+    ans:3,
+    wana:'分散（324, 100, 225）をそのままサイズと掛けて「Aが最大」と誤答しがち！',
+    trick:'標準偏差ではなく「分散」で与えてルート忘れを誘う定番ワナ！',
+    rule:'必ずルートを押して $\\sigma$ に直し、$N_h \\times \\sigma_h$ を比較する！',
+    baseball:'⚾ 野球翻訳【スカウト派遣数＝部員数 $N$ × 実力のムラ $\\sigma$】\nまず分散をルートで標準偏差に直す：$\\sigma_A=\\sqrt{324}=18, \\; \\sigma_B=\\sqrt{100}=10, \\; \\sigma_C=\\sqrt{225}=15$。\n$$A: 3\\times 18=54, \\quad B: 4\\times 10=40, \\quad C: 4\\times 15=60$$\nよって最大は層C、最小は層B！',
+    exps:['✕ 分散のまま掛けるとA=972で罠にハマる。','✕ 最小はB。','✕ 逆。','○ N×σ が A=54, B=40, C=60 → 最大C、最小B。','✕ 最大はC。']
+  },
+
+  // ---------- 分野3・計算 (8問) ----------
+  { id:'E17', f:3, sc:'3-2', calc:true,
+    q:'【計算：SEと必要標本数】母集団から単純無作為抽出を行う。(1) 賛成割合の標準誤差 $\\text{SE}$ を $2.5\\%$ 以下にする最小標本サイズ $n$ と、(2) $n=2,500$ のときの95%信頼度での最大誤差幅の組合せはどれか（回収率100%）。',
+    choices:['$n=400$人 ・ $\\pm 1.0\\%$','$n=400$人 ・ $\\pm 2.0\\%$','$n=800$人 ・ $\\pm 2.0\\%$','$n=1,600$人 ・ $\\pm 1.0\\%$','$n=1,600$人 ・ $\\pm 2.5\\%$'],
+    ans:1,
+    wana:'$1.96$ 倍を掛け忘れて $\\pm 1.0\\%$ にしたり、$\\text{SE}$ と95%幅を混同して $n=1,600$ にしてしまいがち。',
+    trick:'$p$ 不明の状態で $\\text{SE}$ と95%誤差幅を両方問う（2017年問27＋2019年問32）。',
+    rule:'$p=0.5$ 固定！$\\text{SE}\\le 2.5\\% \\Rightarrow n=400$、$n=2,500 \\Rightarrow 95\\%\\text{幅}=\\pm 2.0\\%$！',
+    baseball:'⚾ 野球翻訳【実力未知の打者は5割($p=0.5$)が一番ブレる】\n$$n \\ge \\frac{0.25}{0.025^2} = 400\\text{人}, \\qquad 1.96 \\times \\sqrt{\\frac{0.25}{2500}} = 1.96 \\times 0.01 \\approx 2.0\\%$$',
+    exps:['✕ 1.96倍を忘れている。','○ n=400人、95%最大誤差幅=±2.0%。','✕ 400人で足りる。','✕ 95%幅と混同。','✕ どちらも誤り。']
+  },
+  { id:'E18', f:3, sc:'3-2', calc:true,
+    q:'【計算：層化抽出】A市の東部（人口4万人・標本400人・賛成320人）と西部（人口6万人・標本1,600人・賛成800人）で層化抽出した。市全体の賛成割合の推定値と全体標準誤差 $\\text{SE}$ の組合せはどれか。',
+    choices:['$56.0\\%$ ・ $\\text{SE}=1.1\\%$','$62.0\\%$ ・ $\\text{SE}=1.1\\%$','$62.0\\%$ ・ $\\text{SE}=2.2\\%$','$65.0\\%$ ・ $\\text{SE}=1.1\\%$','$56.0\\%$ ・ $\\text{SE}=2.2\\%$'],
+    ans:1,
+    wana:'標本数で単純合算（$1120/2000=56\\%$）や、単純平均（$(80+50)/2=65\\%$）をしてしまいがち。',
+    trick:'標本サイズと母集団人口の比率を逆にして誤答肢56%・65%を仕込む（2017年問24）。',
+    rule:'必ず「母集団人口 $N$」の比率 $W_h$ で加重平均、分散には $W_h^2$ を掛ける！',
+    baseball:'⚾ 野球翻訳【セ(400万)とパ(600万)の球界全体支持率】\n$$\\hat{p}_{\\text{全体}} = 0.4\\times 0.8 + 0.6\\times 0.5 = 62.0\\%$$\n$$\\text{SE}_{\\text{全体}} = \\sqrt{0.4^2\\frac{0.8\\times 0.2}{400} + 0.6^2\\frac{0.5\\times 0.5}{1600}} \\approx 1.1\\%$$',
+    exps:['✕ 標本数で単純合算する罠。','○ 人口ウェイト加重平均62.0%、全体SE≒1.1%。','✕ SEを2倍（95%幅）にしている。','✕ 単純平均の罠。','✕ どちらも誤り。']
+  },
+  { id:'E19', f:3, sc:'3-2', calc:true,
+    q:'【計算：母比率の差の検定】60歳未満（$n_1=300$、利用率 $50\\%$）と60歳以上（$n_2=500$、利用率 $40\\%$）で利用率の差を検定する。検定統計量 $Z$ の式として最も適切なものはどれか。',
+    choices:[
+      '$\\displaystyle \\frac{0.5\\times 300 - 0.4\\times 500}{\\sqrt{0.5\\times 300 + 0.4\\times 500}}$',
+      '$\\displaystyle \\frac{0.5 - 0.4}{\\sqrt{\\frac{0.5(1-0.5) + 0.4(1-0.4)}{2}}}$',
+      '$\\displaystyle \\frac{0.5 - 0.4}{\\sqrt{\\frac{0.5(1-0.5)}{300} + \\frac{0.4(1-0.4)}{500}}}$',
+      '$\\displaystyle \\frac{0.5 - 0.4}{\\sqrt{\\frac{0.5(1-0.5)}{150} + \\frac{0.4(1-0.4)}{200}}}$',
+      '$\\displaystyle \\frac{0.5^2 - 0.4^2}{\\sqrt{\\frac{0.5}{300} + \\frac{0.4}{500}}}$'
+    ],
+    ans:2,
+    wana:'分母に「該当人数（150と200）」が入っている④をうっかり選びがち。',
+    trick:'標本サイズ $n$（300, 500）と度数 $x$（150, 200）をすり替える（2017年問25）。',
+    rule:'分子は $\\hat{p}_1-\\hat{p}_2$、分母のルート内は必ず全標本数 $n_1, n_2$ で割る！',
+    baseball:'⚾ 野球翻訳【20代と60代の来場率差は実力か運か？】\n分子＝打率の差、分母＝2人のブレ幅の合算ルート。必ず全打席数（300と500）で割る！',
+    exps:['✕ 人数差の式。','✕ n で割っていない。','○ 各群独立分散型の正しい検定統計量 Z。','✕ 該当人数(150,200)で割る典型罠。','✕ 比率を2乗している。']
+  },
+  { id:'E20', f:3, sc:'3-1', calc:true,
+    q:'【計算：2名除外後のSD修正】経済学専攻22名の試験で平均62点・標準偏差 $6.4$ 点（分母22）だった。他専攻の2名（70点と74点）を除いた20名の平均点と標準偏差（分母20）の組合せはどれか。',
+    choices:['平均 $61$ 点 ・ $s = 5.0$ 点','平均 $61$ 点 ・ $s = 5.4$ 点','平均 $61$ 点 ・ $s = 5.8$ 点','平均 $62$ 点 ・ $s = 5.8$ 点','平均 $60$ 点 ・ $s = 5.6$ 点'],
+    ans:2,
+    wana:'元の分散から2人の偏差の2乗だけを引いてしまい、平均値の変化を見落としがち。',
+    trick:'2019年問30の完全再現。必ず $\\sum x^2$ を経由して計算させる。',
+    rule:'$\\sum x^2 = N(s^2+\\bar{x}^2)$ で2乗和を復活 → 2人分引く → 新人数で割り新平均²を引く！',
+    baseball:'⚾ 野球翻訳【投手2人を抜いた20人の打撃バラつき再計算】\n$$\\sum x_{22}^2 = 22(6.4^2 + 62^2) = 85469.12$$\n$$\\sum x_{20}^2 = 85469.12 - (70^2 + 74^2) = 75093.12$$\n$$s_{20} = \\sqrt{\\frac{75093.12}{20} - 61^2} = \\sqrt{33.656} \\approx 5.8\\text{点}$$',
+    exps:['✕ 計算誤り。','✕ 計算誤り。','○ 平均61点、標準偏差約5.8点。','✕ 平均が61点に下がる。','✕ 平均計算誤り。']
+  },
+  { id:'E21', f:3, sc:'3-4', calc:true,
+    q:'【計算：幾何平均＆物価指数】2012年から2016年の4年間で訪日外客数が836万人から2,404万人に増加したときの年平均増加率（幾何平均）と、商品A(100→120円, 支出3000→2000円)・商品B(200→160円, 支出1000→2000円)のラスパイレス指数の組合せはどれか。',
+    choices:['$30.2\\%$ ・ ラス $110.0$','$30.2\\%$ ・ ラス $96.0$','$71.9\\%$ ・ ラス $110.0$','$71.9\\%$ ・ ラス $96.0$','$29.7\\%$ ・ ラス $100.0$'],
+    ans:0,
+    wana:'年平均増加率を $(2404/836-1)\\div 4 = 46.9\\%$ 等の単利で計算したり、パーシェ（96.0）と取り違えがち。',
+    trick:'2018年問28（幾何平均）＋2018年問32（物価指数）の2大必出計算を凝縮！',
+    rule:'4乗根＝電卓で $\\sqrt{}$ を2回！ラスパイレス＝昔（基準年）ウェイトの加重算術平均！',
+    baseball:'⚾ 野球翻訳【4年複利昇給率 ＆ 昔のカゴで球場グルメ値上がり計算】\n$$g = \\left(\\frac{2404}{836}\\right)^{\\frac{1}{4}} - 1 \\approx 30.2\\%, \\qquad I_L = \\frac{1.2\\times 3000 + 0.8\\times 1000}{3000+1000}\\times 100 = 110.0$$',
+    exps:['○ 幾何平均30.2%、ラスパイレス110.0。','✕ 96.0はパーシェ指数。','✕ 算術平均の罠。','✕ どちらも誤り。','✕ 計算誤り。']
+  },
+  { id:'E22', f:3, sc:'3-2', calc:true,
+    q:'【計算：回帰分析＆DW比＆対数線形】回帰分析の結果の読み取りとして、適切でないものを一つ選びなさい。',
+    choices:[
+      '単回帰分析で決定係数が $R^2 = 0.5132$、傾きが正のとき、相関係数は $r = \\sqrt{0.5132} \\approx 0.716$ である。',
+      '定数項の推定値が $120.5$、標準誤差が $22.4$、$t$ 値が $5.38$ のとき、定数項が0である可能性は極めて低い。',
+      '時系列重回帰でダービン・ワトソン比（DW比）が $0.515$ であれば、残差の系列相関は問題にならない。',
+      '重回帰で独立変数の1つを標準化しても、その変数の $t$ 値・$P$ 値・自由度調整済み決定係数は変わらない。',
+      '対数線形モデル $\\ln Y = 0.0448X - 76.5$ で $Y$ の単位を億円から万円に変えても、傾き $0.0448$ は変わらない。'
+    ],
+    ans:2,
+    wana:'DW比 $0.515$ は小さい数字なので「相関が小さくて問題ない」と勘違いしがち。',
+    trick:'DW比の基準値「2」を隠した最頻出ひっかけ（2017年問22）。',
+    rule:'DW比は2付近が良好！0に近い（0.515）は「強い正の系列相関あり」で即✕！',
+    baseball:'⚾ 野球翻訳【DW比＝前試合の疲労引きずり度】\n2なら毎日リセット！0.515は「昨日の連投疲れが今日にモロに残っている（正の系列相関）」大問題サイン！',
+    exps:['○ |r|=√R²。','○ 有意性はSEでなく t 値で判定。','✕ DW比0.515は強い正の系列相関あり。','○ 標準化しても t 値・P 値・R² は不変。','○ 単位変更は定数項のみ変化。']
+  },
+  { id:'E23', f:3, sc:'3-3', calc:true,
+    q:'【計算：階層的クラスター分析】4大都市圏の距離行列で $d(\\text{中京},\\text{福岡})=806.5$（最小）、$d(\\text{関東},\\text{中京})=1411.8$、$d(\\text{関東},\\text{福岡})=1629.3$、$d(\\text{近畿},\\text{中京})=1588.0$、$d(\\text{近畿},\\text{福岡})=1597.6$ とする。適切でないものはどれか。',
+    choices:[
+      '最初に結合するのは、距離が最小の「中京」と「福岡」である。',
+      '最近隣法では、2番目に結合するのは「関東」と「中京・福岡」である。',
+      '最遠隣法では、2番目に結合するのは「関東」と「中京・福岡」である。',
+      '群平均法では、2番目に結合するのは「関東」と「中京・福岡」である。',
+      '採用するクラスター数は、デンドログラムで結合距離が大きく開いている箇所で切断して決める。'
+    ],
+    ans:2,
+    wana:'最近隣も群平均も「関東」だから、最遠隣も同じ「関東」だろうと思い込みがち。',
+    trick:'最遠隣法だけ max 距離が逆転して「近畿」になる定番罠（2017年問31）。',
+    rule:'最遠隣法は2つの距離の「最大値」を比較！関東1629.3 ＞ 近畿1597.6 → 近畿と結合！',
+    baseball:'⚾ 野球翻訳【球団合体シミュレーション】\n$$d_{\\max}(\\text{関東})=\\max(1411.8, 1629.3)=1629.3 > d_{\\max}(\\text{近畿})=\\max(1588.0, 1597.6)=1597.6$$\nよって最遠隣法だけ「近畿」の方が近く、2番目に合体！',
+    exps:['○ 806.5が最小。','○ min: 関東1411.8 ＜ 近畿1588.0 → 関東。','✕ max: 関東1629.3 ＞ 近畿1597.6 → 「近畿」と結合する！','○ avg: 関東1520.6 ＜ 近畿1592.8 → 関東。','○ デンドログラム切断の原則。']
+  },
+  { id:'E24', f:3, sc:'3-3', calc:false,
+    q:'多変量解析・季節調整および記述統計に関する記述として、適切でないものを一つ選びなさい。',
+    choices:[
+      '9都市（$n=9$）・8酒類（8変数）の相関行列による主成分分析では、最大主成分数と固有値の和は8になる。',
+      '主成分分析において、異なる主成分スコア同士の相関係数は0（無相関）となる。',
+      '林の数量化Ⅲ類は、多数の質的な説明変数から1つの量的な基準変数を予測する手法である。',
+      '季節指数は1年間の平均が100となるよう調整されているため、すべての月が100を下回ることはない。',
+      '偏差値50.0以下の生徒の数は、得点分布が左右対称でない限り全生徒数のちょうど1/2にはならない。'
+    ],
+    ans:2,
+    wana:'数量化Ⅰ類とⅢ類の番号が曖昧で、もっともらしい文章に騙されがち。',
+    trick:'Ⅰ類（質的→量的予測）の説明をⅢ類にすり替える！',
+    rule:'質的→量的予測＝数量化Ⅰ類！数量化Ⅲ類＝外的基準なしの質的データ構造把握！',
+    exps:['○ 変数の数(8)が上限かつ固有値和。','○ スコア間は無相関。','✕ それは「数量化Ⅰ類」！Ⅲ類は外的基準なし。','○ 年間平均100。','○ 偏差値50＝平均値であり中央値ではない。']
+  }
+];
+
+// =========================================================================
+// 5. 状態管理（localStorage）＆タイマー
+// =========================================================================
+const STORE_KEY = 'senmon_hack_katex_v3';
+let state = {
+  theme: 'dark',
+  pStatus: {}, // { P01: 'grad'|'danger'|'unknown'|'vague' }
+  eStatus: {}, // { E01: 'correct'|'wrong' }
+  timers: { s1: 1800, s2: 3600, s3: 3600 }
+};
+
+let activeTab = 'step1';
+let timerInt = null;
+let runningTimer = null;
+
+// STEP1
+let s1Filter = 'chunk10'; // 'chunk10' | 'all' | '1' | '2' | '3'
+let s1Queue = [];
+let s1Idx = 0;
+let s1Answered = false;
+let s1Pace = 30;
+let s1PaceInt = null;
+
+// STEP2
+let s2Filter = 'holes'; // 'holes' | 'all' | 'grad' | '1' | '2' | '3'
+let redSheetOn = false;
+
+// STEP3
+let s3Mode = 'weak'; // 'weak' | 'all' | 'calc' | 'wrong'
+let s3Queue = [];
+let s3Idx = 0;
+let s3Answered = false;
+
+// Print
+let printMode = 'weak';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state = { ...state, ...p, timers: { s1: 1800, s2: 3600, s3: 3600, ...(p.timers || {}) } };
+    }
+  } catch (e) {}
+  applyTheme();
+  updateHeaderBadges();
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderBadges();
+}
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const b = document.getElementById('theme-btn');
+  if (b) b.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(window._tT);
+  window._tT = setTimeout(() => t.classList.add('hidden'), 1800);
+}
+function fmtClock(sec) {
+  return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+}
+function toggleTimer(key) {
+  if (runningTimer === key) {
+    clearInterval(timerInt);
+    runningTimer = null;
+  } else {
+    clearInterval(timerInt);
+    runningTimer = key;
+    timerInt = setInterval(() => {
+      if (state.timers[key] > 0) {
+        state.timers[key]--;
+        const el = document.getElementById('clock-' + key);
+        if (el) el.textContent = fmtClock(state.timers[key]);
+        if (state.timers[key] % 5 === 0) saveState();
+      } else {
+        clearInterval(timerInt);
+        runningTimer = null;
+        showToast('⏰ 予定時間になりました！');
+      }
+    }, 1000);
+  }
+  const btn = document.getElementById('tbtn-' + key);
+  if (btn) btn.textContent = runningTimer === key ? '⏸ 停止' : '▶ 開始';
+}
+function resetTimer(key, def) {
+  if (runningTimer === key) { clearInterval(timerInt); runningTimer = null; }
+  state.timers[key] = def;
+  saveState();
+  const el = document.getElementById('clock-' + key);
+  if (el) el.textContent = fmtClock(def);
+  const btn = document.getElementById('tbtn-' + key);
+  if (btn) btn.textContent = '▶ 開始';
+}
+
+function getStats() {
+  let grad = 0, danger = 0, unknown = 0, vague = 0, unans = 0;
+  POINTS_60.forEach(p => {
+    const st = state.pStatus[p.id];
+    if (st === 'grad') grad++;
+    else if (st === 'danger') danger++;
+    else if (st === 'unknown') unknown++;
+    else if (st === 'vague') vague++;
+    else unans++;
+  });
+  return { grad, danger, unknown, vague, unans, answered: 60 - unans, holes: danger + unknown + vague };
+}
+function updateHeaderBadges() {
+  const st = getStats();
+  const g = document.getElementById('hdr-grad');
+  const d = document.getElementById('hdr-danger');
+  if (g) g.textContent = `✅ 卒業 ${st.grad}/60`;
+  if (d) d.textContent = `🔥 誤認 ${st.danger}`;
+}
+
+// =========================================================================
+// 6. タブ切替
+// =========================================================================
+function switchTab(tab) {
+  activeTab = tab;
+  clearInterval(s1PaceInt);
+  ['step1', 'step2', 'calc', 'step3'].forEach(t => {
+    document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+  });
+  document.getElementById('step1-dock').classList.toggle('hidden', tab !== 'step1');
+
+  if (tab === 'step1') initStep1();
+  if (tab === 'step2') renderStep2();
+  if (tab === 'calc') { renderCalcTab(); initAllSims(); }
+  if (tab === 'step3') initStep3();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// =========================================================================
+// 7. タブ1：⚡ 30分診断（60論点精密仕分け）
+// =========================================================================
+function initStep1() { buildStep1Queue(); renderStep1(); }
+function setS1Filter(f) { s1Filter = f; buildStep1Queue(); renderStep1(); }
+function buildStep1Queue() {
+  if (s1Filter === 'chunk10') s1Queue = POINTS_60.filter(p => !state.pStatus[p.id]).slice(0, 10);
+  else if (s1Filter === 'all') s1Queue = [...POINTS_60];
+  else s1Queue = POINTS_60.filter(p => String(p.f) === s1Filter);
+  s1Idx = 0;
+  s1Answered = false;
+}
+function startPace() {
+  clearInterval(s1PaceInt);
+  s1Pace = 30;
+  s1PaceInt = setInterval(() => {
+    if (s1Answered || activeTab !== 'step1') return;
+    if (s1Pace > 0) {
+      s1Pace--;
+      const bar = document.getElementById('s1-pace-bar');
+      const txt = document.getElementById('s1-pace-txt');
+      if (bar) bar.style.width = (s1Pace / 30 * 100) + '%';
+      if (txt) txt.textContent = s1Pace + '秒';
+    }
+  }, 1000);
+}
+
+function renderStep1() {
+  const view = document.getElementById('view-step1');
+  const dock = document.getElementById('step1-dock-inner');
+  const st = getStats();
+
+  const headerCard = `
+    <div class="card card-tight">
+      <div class="row" style="margin-bottom:8px;">
+        <div class="row" style="gap:6px;">
+          <span class="pill pill-cyan">⏱️ 30分診断</span>
+          <span id="clock-s1" class="num" style="font-size:17px;font-weight:900;">${fmtClock(state.timers.s1)}</span>
+        </div>
+        <div class="row" style="gap:4px;">
+          <button id="tbtn-s1" class="btn btn-sm" onclick="toggleTimer('s1')">${runningTimer==='s1'?'⏸ 停止':'▶ 開始'}</button>
+          <button class="btn btn-sm" onclick="resetTimer('s1',1800)">↺</button>
+          <button class="btn btn-sm btn-emerald" onclick="openSummaryModal()">📊 危険度</button>
+        </div>
+      </div>
+      <div class="chip-bar">
+        ${[
+          {k:'chunk10', l:`未解答10問区切(残${st.unans})`},
+          {k:'all', l:'全60問通し'},
+          {k:'1', l:'分野1(20)'},
+          {k:'2', l:'分野2(20)'},
+          {k:'3', l:'分野3(20)'}
+        ].map(x => `<button class="chip ${s1Filter===x.k?'active':''}" onclick="setS1Filter('${x.k}')">${x.l}</button>`).join('')}
+      </div>
+    </div>
+  `;
+
+  if (s1Queue.length === 0 || s1Idx >= s1Queue.length) {
+    clearInterval(s1PaceInt);
+    const hasMoreUnans = st.unans > 0;
+    view.innerHTML = headerCard + `
+      <div class="card" style="text-align:center;padding:22px 15px;">
+        <div style="font-size:36px;margin-bottom:6px;">🎉</div>
+        <div style="font-size:16px;font-weight:900;margin-bottom:6px;">このセットの仕分け完了！</div>
+        <div class="num" style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
+          ✅ 卒業: ${st.grad}/60 ／ 🔥 誤認: ${st.danger} ／ 🤷 欠損: ${st.unknown} ／ △ 勘: ${st.vague}
+        </div>
+        <div class="stack">
+          ${hasMoreUnans ? `<button class="btn btn-cyan" onclick="setS1Filter('chunk10')">⚡ 次の未解答10問へ進む（残${st.unans}問）</button>` : ''}
+          <button class="btn btn-coral" onclick="switchTab('step2')">🔥 STEP2：自分の穴(${st.holes}論点)を潰す →</button>
+          <button class="btn" onclick="openSummaryModal()">📊 12小分類ヒートマップ＆危険度を見る</button>
+        </div>
+      </div>
+    `;
+    dock.innerHTML = `<button class="btn" style="grid-column:span 2;" onclick="setS1Filter('all')">全60論点を最初から通し診断する</button>`;
+    return;
+  }
+
+  const p = s1Queue[s1Idx];
+  const sc = SUBCATS.find(s => s.id === p.sc);
+
+  view.innerHTML = headerCard + `
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="pill">${sc.id} ${sc.name}</span>
+        <span class="num" style="font-size:12px;font-weight:900;color:var(--muted);">${s1Idx+1} / ${s1Queue.length}</span>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <div class="progress-track"><div id="s1-pace-bar" class="progress-fill" style="width:100%;"></div></div>
+        <span id="s1-pace-txt" class="num" style="font-size:11px;font-weight:700;color:var(--muted);min-width:30px;text-align:right;">30秒</span>
+      </div>
+      <p style="margin:0;font-size:15.5px;font-weight:700;line-height:1.65;">${renderRichText(p.q)}</p>
+      <div id="s1-fb" class="hidden" style="margin-top:12px;"></div>
+    </div>
+    <div style="height:115px;"></div>
+  `;
+
+  renderStep1Dock();
+  startPace();
+}
+
+function renderStep1Dock() {
+  const dock = document.getElementById('step1-dock-inner');
+  if (!s1Answered) {
+    dock.innerHTML = `
+      <button class="btn btn-outline-emerald" onclick="judgeS1('true')">⭕ 確実に正しい</button>
+      <button class="btn btn-outline-coral" onclick="judgeS1('false')">❌ 確実に誤り</button>
+      <button class="btn btn-outline-cyan" onclick="judgeS1('vague')">△ あやふや(勘)</button>
+      <button class="btn btn-outline-amber" onclick="judgeS1('unknown')">🤷 わからない</button>
+    `;
+  } else {
+    dock.innerHTML = `<button class="btn btn-emerald" style="grid-column:span 2;" onclick="s1Idx++;s1Answered=false;renderStep1();">次の論点へ進む →</button>`;
+  }
+}
+
+function judgeS1(choice) {
+  if (s1Answered) return;
+  s1Answered = true;
+  clearInterval(s1PaceInt);
+  const p = s1Queue[s1Idx];
+  let status, label, pillCls;
+
+  if (choice === 'vague') {
+    status = 'vague'; label = '△ 要確認 → 穴埋めへ追加'; pillCls = 'pill-cyan';
+  } else if (choice === 'unknown') {
+    status = 'unknown'; label = '🤷 知識欠損 → 穴埋めへ追加'; pillCls = 'pill-amber';
+  } else {
+    const ok = ((choice === 'true') === p.ans);
+    if (ok) { status = 'grad'; label = '✅ 卒業！（もう勉強不要）'; pillCls = 'pill-emerald'; }
+    else { status = 'danger'; label = '🔥 危険な誤認！常識のワナ発動'; pillCls = 'pill-coral'; }
+  }
+  state.pStatus[p.id] = status;
+  saveState();
+
+  const fb = document.getElementById('s1-fb');
+  fb.classList.remove('hidden');
+  fb.innerHTML = `
+    <div class="stack" style="gap:7px;">
+      <div class="row">
+        <span class="pill ${pillCls}">${label}</span>
+        <span class="pill">正解：${p.ans ? '⭕ 正しい' : '❌ 誤り'}</span>
+      </div>
+      <div class="hack-box hack-wana">
+        <span class="hack-title" style="color:var(--amber);">⚠️ 常識のワナ（一般的にはこう思いがち）</span>
+        ${renderRichText(p.wana)}
+      </div>
+      <div class="hack-box hack-trick">
+        <span class="hack-title" style="color:var(--coral);">🎯 本番のひっかけ手口</span>
+        ${renderRichText(p.trick)}
+      </div>
+      <div class="hack-box hack-rule">
+        <span class="hack-title" style="color:var(--emerald);">⚡ 0.5秒即決ルール</span>
+        ${renderRichText(p.rule.replace(/\{\{(.+?)\}\}/g, '<strong>$1</strong>'))}
+      </div>
+    </div>
+  `;
+  renderStep1Dock();
+}
+
+function openSummaryModal() {
+  const st = getStats();
+  const gradRate = Math.round((st.grad / 60) * 100);
+  // 12小分類の危険度ランキング
+  const scRanked = SUBCATS.map(sc => {
+    const pts = POINTS_60.filter(p => p.sc === sc.id);
+    const danger = pts.filter(p => state.pStatus[p.id] === 'danger').length;
+    const holes = pts.filter(p => ['danger','unknown','vague'].includes(state.pStatus[p.id])).length;
+    const grad = pts.filter(p => state.pStatus[p.id] === 'grad').length;
+    return { ...sc, pts, danger, holes, grad, score: danger * 3 + holes };
+  }).sort((a, b) => b.score - a.score);
+
+  const heatRows = scRanked.map(sc => {
+    const dots = sc.pts.map(p => {
+      const s = state.pStatus[p.id];
+      const cls = s === 'grad' ? 'dot-grad' : s === 'danger' ? 'dot-danger' : s === 'unknown' ? 'dot-unknown' : s === 'vague' ? 'dot-vague' : 'dot-none';
+      return `<span class="dot ${cls}"></span>`;
+    }).join('');
+    return `
+      <div class="row" style="padding:7px 9px;background:var(--surface2);border-radius:10px;border:1px solid var(--border);">
+        <span style="font-size:11.5px;font-weight:700;">${sc.id} ${sc.name}</span>
+        <div style="display:flex;gap:4px;">${dots}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('summary-modal-body').innerHTML = `
+    <div class="grid-2">
+      <div style="padding:10px;border-radius:12px;background:var(--emerald-bg);text-align:center;">
+        <div style="font-size:11px;font-weight:700;color:var(--emerald);">✅ 卒業率</div>
+        <div class="num" style="font-size:21px;font-weight:900;color:var(--emerald);">${gradRate}% (${st.grad}/60)</div>
+      </div>
+      <div style="padding:10px;border-radius:12px;background:var(--coral-bg);text-align:center;">
+        <div style="font-size:11px;font-weight:700;color:var(--coral);">🔥 自分の穴</div>
+        <div class="num" style="font-size:21px;font-weight:900;color:var(--coral);">${st.holes}論点</div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;">
+      <span><span class="dot dot-grad"></span> 卒業(${st.grad})</span>
+      <span><span class="dot dot-danger"></span> 誤認(${st.danger})</span>
+      <span><span class="dot dot-unknown"></span> 欠損(${st.unknown})</span>
+      <span><span class="dot dot-vague"></span> 勘(${st.vague})</span>
+    </div>
+    <div style="font-size:11px;font-weight:900;color:var(--coral);">▼ 合格危険度が高い順（上から優先して潰す！）</div>
+    <div class="stack" style="gap:5px;">${heatRows}</div>
+  `;
+  document.getElementById('summary-modal').classList.remove('hidden');
+}
+function closeSummaryModal() { document.getElementById('summary-modal').classList.add('hidden'); }
+
+// =========================================================================
+// 8. タブ2：🔥 穴埋め（STEP 2：60分ピンポイント・インプット＋赤シート）
+// =========================================================================
+function maskKw(txt) {
+  return renderRichText(txt).replace(/\{\{(.+?)\}\}/g, '<span class="mask-kw" onclick="this.classList.toggle(\'revealed\')">$1</span>');
+}
+function markGrad(id) {
+  state.pStatus[id] = 'grad';
+  saveState();
+  showToast('✅ 卒業にしました！');
+  renderStep2();
+}
+
+function renderStep2() {
+  const view = document.getElementById('view-step2');
+  const st = getStats();
+  const prio = { danger: 1, unknown: 2, vague: 3, undefined: 4, grad: 5 };
+
+  let list = [...POINTS_60];
+  if (s2Filter === 'holes') list = list.filter(p => ['danger', 'unknown', 'vague'].includes(state.pStatus[p.id]));
+  else if (s2Filter === 'grad') list = list.filter(p => state.pStatus[p.id] === 'grad');
+  else if (['1', '2', '3'].includes(s2Filter)) list = list.filter(p => String(p.f) === s2Filter);
+  list.sort((a, b) => (prio[state.pStatus[a.id]] || 4) - (prio[state.pStatus[b.id]] || 4));
+
+  const topCard = `
+    <div class="card card-tight">
+      <div class="row" style="margin-bottom:8px;">
+        <div class="row" style="gap:6px;">
+          <span class="pill pill-coral">⏱️ 60分穴埋め</span>
+          <span id="clock-s2" class="num" style="font-size:17px;font-weight:900;">${fmtClock(state.timers.s2)}</span>
+        </div>
+        <div class="row" style="gap:4px;">
+          <button id="tbtn-s2" class="btn btn-sm" onclick="toggleTimer('s2')">${runningTimer==='s2'?'⏸ 停止':'▶ 開始'}</button>
+          <button class="btn btn-sm" onclick="resetTimer('s2',3600)">↺</button>
+          <button class="btn btn-sm ${redSheetOn?'btn-coral':''}" onclick="redSheetOn=!redSheetOn;renderStep2();">🔴 赤シート:${redSheetOn?'ON':'OFF'}</button>
+        </div>
+      </div>
+      <div class="chip-bar">
+        ${[
+          {k:'holes', l:`🔥 自分の穴だけ(${st.holes})`},
+          {k:'all', l:'全60論点'},
+          {k:'grad', l:`✅ 卒業済(${st.grad})`},
+          {k:'1', l:'分野1'},
+          {k:'2', l:'分野2'},
+          {k:'3', l:'分野3'}
+        ].map(x => `<button class="chip ${s2Filter===x.k?'active':''}" onclick="s2Filter='${x.k}';renderStep2();">${x.l}</button>`).join('')}
+      </div>
+    </div>
+  `;
+
+  if (list.length === 0) {
+    view.innerHTML = topCard + `
+      <div class="card" style="text-align:center;padding:24px 15px;">
+        <div style="font-size:36px;margin-bottom:6px;">✨</div>
+        <div style="font-size:15px;font-weight:900;margin-bottom:6px;">現在「自分の穴」はゼロです！</div>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">STEP1で未解答の論点を仕分けるか、⚾野球計算・🎯5択演習へ進みましょう。</p>
+        <button class="btn btn-emerald" onclick="switchTab('calc')">⚾ 野球計算へ進む →</button>
+      </div>
+    `;
+    return;
+  }
+
+  const cards = list.map(p => {
+    const s = state.pStatus[p.id];
+    const badge = s === 'danger' ? '<span class="pill pill-coral">🔥 危険な誤認</span>'
+      : s === 'unknown' ? '<span class="pill pill-amber">🤷 知識欠損</span>'
+      : s === 'vague' ? '<span class="pill pill-cyan">△ あやふや</span>'
+      : s === 'grad' ? '<span class="pill pill-emerald">✅ 卒業済</span>'
+      : '<span class="pill">未診断</span>';
+
+    return `
+      <div class="card stack" style="gap:8px;">
+        <div class="row">
+          ${badge}
+          <span class="num" style="font-size:11px;font-weight:700;color:var(--muted);">${p.sc} (${p.id})</span>
+        </div>
+        <div class="hack-box hack-wana">
+          <span class="hack-title" style="color:var(--amber);">⚠️ 常識のワナ</span>
+          ${renderRichText(p.wana)}
+        </div>
+        <div class="hack-box hack-trick">
+          <span class="hack-title" style="color:var(--coral);">🎯 本番のひっかけ手口</span>
+          ${renderRichText(p.trick)}
+        </div>
+        <div class="hack-box hack-rule">
+          <span class="hack-title" style="color:var(--emerald);">⚡ 0.5秒即決ルール（赤シート対応）</span>
+          ${maskKw(p.rule)}
+        </div>
+        ${s !== 'grad' ? `<button class="btn btn-emerald" style="min-height:46px;" onclick="markGrad('${p.id}')">✅ 卒業にする</button>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  view.innerHTML = topCard + `<div class="${redSheetOn?'red-sheet-on':''}">${cards}</div>`;
+}
+
+// =========================================================================
+// 9. タブ3：⚾ 野球計算（必出10大計算パターン＋本格KaTeX＋リアルタイムシミュレーター）
+// =========================================================================
+function renderCalcTab() {
+  const view = document.getElementById('view-calc');
+  const intro = `
+    <div class="card" style="background:linear-gradient(135deg, var(--surface), var(--surface2));">
+      <div style="font-size:15px;font-weight:900;margin-bottom:4px;">⚾ 野球計算：必出10大計算パターン</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.55;">
+        本格LaTeX数式 × プロ野球翻訳 × ひっかけ回避。各シミュレーターで数値を動かすと、<strong>LaTeX途中式と答えがリアルタイム更新</strong>されます。
+      </div>
+    </div>
+  `;
+
+  const cards = CALC_10.map(c => `
+    <div class="card stack" style="gap:9px;">
+      <div>
+        <div style="font-size:14.5px;font-weight:900;line-height:1.4;">
+          <span class="pill pill-emerald num" style="margin-right:5px;">#${c.num}</span>${renderRichText(c.title)}
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;">出題実績：${c.tag}</div>
+      </div>
+
+      <div class="hack-box hack-trick">
+        <span class="hack-title" style="color:var(--coral);">STEP A：本番ではこう出る！＆ 常識・ひっかけのワナ</span>
+        <div style="margin-bottom:5px;">${renderRichText(c.stepA)}</div>
+        <div style="font-weight:700;">⚠️ ワナ：${renderRichText(c.wana)}</div>
+      </div>
+
+      <div class="hack-box hack-bball">
+        <span class="hack-title" style="color:var(--cyan);">STEP B：プロ野球に例えると、実はこう聞いている！</span>
+        ${renderRichText(c.stepB)}
+      </div>
+
+      <div class="hack-box hack-rule">
+        <span class="hack-title" style="color:var(--emerald);">STEP C：LaTeX公式 ＆ 電卓3秒即答ワザ</span>
+        <div class="math-block">${tex(c.texFormula, true)}</div>
+        <div style="font-weight:700;">${renderRichText(c.trick)}</div>
+      </div>
+
+      <details class="sim-details">
+        <summary><span>⚾ 動かせるミニシミュレーター（LaTeX途中式付き）</span><span>▾</span></summary>
+        <div class="sim-body">${buildSimHtml(c.sim)}</div>
+      </details>
+    </div>
+  `).join('');
+
+  view.innerHTML = intro + cards;
+}
+
+function buildSimHtml(type) {
+  if (type === 'sim1') return `
+    <div class="sim-row">
+      <div class="sim-field"><label>標本比率 p (%)</label><input id="s1-p" type="number" value="50" oninput="calcS1()"></div>
+      <div class="sim-field"><label>標本サイズ n (人)</label><input id="s1-n" type="number" value="2500" oninput="calcS1()"></div>
+    </div>
+    <div class="sim-out" id="s1-out"></div>`;
+  if (type === 'sim2') return `
+    <div class="sim-row">
+      <div class="sim-field"><label>指定タイプ</label><select id="s2-type" onchange="calcS2()"><option value="se">標準誤差 SE 指定</option><option value="ci">95%誤差幅 E 指定</option></select></div>
+      <div class="sim-field"><label>目標値 (%)</label><input id="s2-val" type="number" value="2.5" step="0.1" oninput="calcS2()"></div>
+    </div>
+    <div class="sim-out" id="s2-out"></div>`;
+  if (type === 'sim3') return `
+    <div class="sim-row">
+      <div class="sim-field"><label>層1 人口N1(万) / 標本n1 / p1(%)</label><div class="grid-3"><input id="s3-N1" type="number" value="4" oninput="calcS3()"><input id="s3-n1" type="number" value="400" oninput="calcS3()"><input id="s3-p1" type="number" value="80" oninput="calcS3()"></div></div>
+      <div class="sim-field"><label>層2 人口N2(万) / 標本n2 / p2(%)</label><div class="grid-3"><input id="s3-N2" type="number" value="6" oninput="calcS3()"><input id="s3-n2" type="number" value="1600" oninput="calcS3()"><input id="s3-p2" type="number" value="50" oninput="calcS3()"></div></div>
+    </div>
+    <div class="sim-out" id="s3-out"></div>`;
+  if (type === 'sim4') return `
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div class="sim-field"><label>層A N / 分散σ²</label><input id="s4-na" type="number" value="3" oninput="calcS4()" style="margin-bottom:4px;"><input id="s4-va" type="number" value="324" oninput="calcS4()"></div>
+      <div class="sim-field"><label>層B N / 分散σ²</label><input id="s4-nb" type="number" value="4" oninput="calcS4()" style="margin-bottom:4px;"><input id="s4-vb" type="number" value="100" oninput="calcS4()"></div>
+      <div class="sim-field"><label>層C N / 分散σ²</label><input id="s4-nc" type="number" value="4" oninput="calcS4()" style="margin-bottom:4px;"><input id="s4-vc" type="number" value="225" oninput="calcS4()"></div>
+    </div>
+    <div class="sim-out" id="s4-out"></div>`;
+  if (type === 'sim5') return `
+    <div class="sim-row">
+      <div class="sim-field"><label>群1 n1 / p1(%)</label><div class="grid-2"><input id="s5-n1" type="number" value="300" oninput="calcS5()"><input id="s5-p1" type="number" value="50" oninput="calcS5()"></div></div>
+      <div class="sim-field"><label>群2 n2 / p2(%)</label><div class="grid-2"><input id="s5-n2" type="number" value="500" oninput="calcS5()"><input id="s5-p2" type="number" value="40" oninput="calcS5()"></div></div>
+    </div>
+    <div class="sim-out" id="s5-out"></div>`;
+  if (type === 'sim6') return `
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div class="sim-field"><label>回帰係数 β</label><input id="s6-b" type="number" value="0.41" step="0.01" oninput="calcS6()"></div>
+      <div class="sim-field"><label>標準誤差 SE</label><input id="s6-se" type="number" value="0.0565" step="0.005" oninput="calcS6()"></div>
+      <div class="sim-field"><label>決定係数 R²</label><input id="s6-r2" type="number" value="0.5132" step="0.01" oninput="calcS6()"></div>
+    </div>
+    <div class="sim-out" id="s6-out"></div>`;
+  if (type === 'sim7') return `
+    <div class="sim-row">
+      <div class="sim-field"><label>A 価格(旧→新) / 支出(旧→新)</label><div class="grid-2"><input id="s7-pa0" type="number" value="100" oninput="calcS7()"><input id="s7-pa1" type="number" value="120" oninput="calcS7()"></div><div class="grid-2" style="margin-top:4px;"><input id="s7-wa0" type="number" value="3000" oninput="calcS7()"><input id="s7-wa1" type="number" value="2000" oninput="calcS7()"></div></div>
+      <div class="sim-field"><label>B 価格(旧→新) / 支出(旧→新)</label><div class="grid-2"><input id="s7-pb0" type="number" value="200" oninput="calcS7()"><input id="s7-pb1" type="number" value="160" oninput="calcS7()"></div><div class="grid-2" style="margin-top:4px;"><input id="s7-wb0" type="number" value="1000" oninput="calcS7()"><input id="s7-wb1" type="number" value="2000" oninput="calcS7()"></div></div>
+    </div>
+    <div class="sim-out" id="s7-out"></div>`;
+  if (type === 'sim8') return `
+    <div class="sim-row">
+      <div class="sim-field"><label>元人数N / 元平均 / 元SD</label><div class="grid-3"><input id="s8-n" type="number" value="22" oninput="calcS8()"><input id="s8-m" type="number" value="62" oninput="calcS8()"><input id="s8-s" type="number" value="6.4" step="0.1" oninput="calcS8()"></div></div>
+      <div class="sim-field"><label>操作 / 点数(カンマ区切)</label><div class="grid-2"><select id="s8-op" onchange="calcS8()"><option value="sub">除外</option><option value="add">追加</option></select><input id="s8-pts" type="text" value="70,74" oninput="calcS8()"></div></div>
+    </div>
+    <div class="sim-out" id="s8-out"></div>`;
+  if (type === 'sim9') return `
+    <div class="grid-3" style="margin-bottom:8px;">
+      <button class="btn btn-sm btn-cyan" onclick="calcS9('min')">最近隣法</button>
+      <button class="btn btn-sm btn-coral" onclick="calcS9('max')">最遠隣法</button>
+      <button class="btn btn-sm btn-emerald" onclick="calcS9('avg')">群平均法</button>
+    </div>
+    <div class="sim-out" id="s9-out"></div>`;
+  if (type === 'sim10') return `
+    <div class="grid-3" style="margin-bottom:8px;">
+      <div class="sim-field"><label>期首値 Y₀</label><input id="s10-a" type="number" value="836" oninput="calcS10()"></div>
+      <div class="sim-field"><label>期末値 Yₜ</label><input id="s10-b" type="number" value="2404" oninput="calcS10()"></div>
+      <div class="sim-field"><label>年数 t</label><input id="s10-t" type="number" value="4" min="1" oninput="calcS10()"></div>
+    </div>
+    <div class="sim-out" id="s10-out"></div>`;
+  return '';
+}
+
+function initAllSims() {
+  if (!document.getElementById('s1-out')) return;
+  calcS1(); calcS2(); calcS3(); calcS4(); calcS5();
+  calcS6(); calcS7(); calcS8(); calcS9('max'); calcS10();
+}
+
+function calcS1() {
+  const p = Math.min(100, Math.max(0, Number(document.getElementById('s1-p').value)||0))/100;
+  const n = Math.max(1, Number(document.getElementById('s1-n').value)||1);
+  const se = Math.sqrt(p*(1-p)/n)*100;
+  document.getElementById('s1-out').innerHTML =
+    tex(`\\text{SE} = \\sqrt{\\frac{${p.toFixed(2)}\\times ${(1-p).toFixed(2)}}{${n}}} = ${se.toFixed(2)}\\%, \\quad 95\\%\\text{幅} = \\pm ${(1.96*se).toFixed(2)}\\%`, true);
+}
+function calcS2() {
+  const tp = document.getElementById('s2-type').value;
+  const v = Math.max(0.1, Number(document.getElementById('s2-val').value)||2.5)/100;
+  const n = tp === 'se' ? Math.ceil(0.25/(v*v)) : Math.ceil((1.96*1.96*0.25)/(v*v));
+  const f = tp === 'se' ? `n \\ge \\frac{0.25}{${v.toFixed(3)}^2} = ${n}\\text{人}` : `n \\ge \\frac{1.96^2 \\times 0.25}{${v.toFixed(3)}^2} = ${n}\\text{人}`;
+  document.getElementById('s2-out').innerHTML = tex(f, true);
+}
+function calcS3() {
+  const N1=Math.max(0.1,Number(document.getElementById('s3-N1').value)||1), N2=Math.max(0.1,Number(document.getElementById('s3-N2').value)||1);
+  const n1=Math.max(1,Number(document.getElementById('s3-n1').value)||1), n2=Math.max(1,Number(document.getElementById('s3-n2').value)||1);
+  const p1=(Number(document.getElementById('s3-p1').value)||0)/100, p2=(Number(document.getElementById('s3-p2').value)||0)/100;
+  const W1=N1/(N1+N2), W2=N2/(N1+N2);
+  const pAll=(W1*p1+W2*p2)*100;
+  const seAll=Math.sqrt(W1*W1*(p1*(1-p1)/n1)+W2*W2*(p2*(1-p2)/n2))*100;
+  document.getElementById('s3-out').innerHTML =
+    tex(`\\hat{p}_{\\text{全体}} = ${W1.toFixed(2)}\\cdot ${p1.toFixed(2)} + ${W2.toFixed(2)}\\cdot ${p2.toFixed(2)} = ${pAll.toFixed(1)}\\%, \\quad \\text{SE}_{\\text{全体}} = ${seAll.toFixed(2)}\\%`, true);
+}
+function calcS4() {
+  const na=Number(document.getElementById('s4-na').value)||0, sa=Math.sqrt(Math.max(0,Number(document.getElementById('s4-va').value)||0));
+  const nb=Number(document.getElementById('s4-nb').value)||0, sb=Math.sqrt(Math.max(0,Number(document.getElementById('s4-vb').value)||0));
+  const nc=Number(document.getElementById('s4-nc').value)||0, sc=Math.sqrt(Math.max(0,Number(document.getElementById('s4-vc').value)||0));
+  const A=na*sa, B=nb*sb, C=nc*sc;
+  const arr=[{k:'層A',v:A},{k:'層B',v:B},{k:'層C',v:C}].sort((x,y)=>y.v-x.v);
+  document.getElementById('s4-out').innerHTML =
+    tex(`A:${A.toFixed(1)},\\; B:${B.toFixed(1)},\\; C:${C.toFixed(1)} \\;\\Rightarrow\\; \\text{最大:}${arr[0].k},\\; \\text{最小:}${arr[2].k}`, true);
+}
+function calcS5() {
+  const n1=Math.max(1,Number(document.getElementById('s5-n1').value)||1), p1=(Number(document.getElementById('s5-p1').value)||0)/100;
+  const n2=Math.max(1,Number(document.getElementById('s5-n2').value)||1), p2=(Number(document.getElementById('s5-p2').value)||0)/100;
+  const se=Math.sqrt(Math.max(1e-9, p1*(1-p1)/n1 + p2*(1-p2)/n2));
+  const z=Math.abs(p1-p2)/se;
+  document.getElementById('s5-out').innerHTML =
+    tex(`|Z| = \\frac{|${p1.toFixed(2)}-${p2.toFixed(2)}|}{\\sqrt{\\frac{${p1.toFixed(2)}\\cdot ${(1-p1).toFixed(2)}}{${n1}}+\\frac{${p2.toFixed(2)}\\cdot ${(1-p2).toFixed(2)}}{${n2}}}} = ${z.toFixed(2)}`, true) +
+    `<div style="font-size:11px;color:${z>=1.96?'var(--emerald)':'var(--muted)'};">${z>=1.96?'→ |Z| ≧ 1.96 のため 5%有意差あり！':'→ 有意差なし'}</div>`;
+}
+function calcS6() {
+  const b=Number(document.getElementById('s6-b').value)||0, se=Math.max(1e-6,Number(document.getElementById('s6-se').value)||0.01);
+  const r2=Math.min(1,Math.max(0,Number(document.getElementById('s6-r2').value)||0));
+  const t=b/se, r=(b>=0?1:-1)*Math.sqrt(r2);
+  document.getElementById('s6-out').innerHTML =
+    tex(`t = \\frac{${b}}{${se}} = ${t.toFixed(2)}, \\qquad r = ${r>=0?'+':''}${r.toFixed(3)}`, true);
+}
+function calcS7() {
+  const pa0=Math.max(1,Number(document.getElementById('s7-pa0').value)||1), pa1=Math.max(1,Number(document.getElementById('s7-pa1').value)||1);
+  const wa0=Number(document.getElementById('s7-wa0').value)||0, wa1=Number(document.getElementById('s7-wa1').value)||0;
+  const pb0=Math.max(1,Number(document.getElementById('s7-pb0').value)||1), pb1=Math.max(1,Number(document.getElementById('s7-pb1').value)||1);
+  const wb0=Number(document.getElementById('s7-wb0').value)||0, wb1=Number(document.getElementById('s7-wb1').value)||0;
+  const las=((pa1/pa0)*wa0+(pb1/pb0)*wb0)/Math.max(1,wa0+wb0)*100;
+  const paa=(wa1+wb1)/Math.max(1e-9,(pa0/pa1)*wa1+(pb0/pb1)*wb1)*100;
+  document.getElementById('s7-out').innerHTML = tex(`I_L = ${las.toFixed(1)}, \\qquad I_P = ${paa.toFixed(1)}`, true);
+}
+function calcS8() {
+  const n=Math.max(1,Number(document.getElementById('s8-n').value)||1), m=Number(document.getElementById('s8-m').value)||0, s=Number(document.getElementById('s8-s').value)||0;
+  const op=document.getElementById('s8-op').value;
+  const pts=document.getElementById('s8-pts').value.split(',').map(v=>Number(v.trim())).filter(v=>!isNaN(v));
+  const sum=n*m, sumSq=n*(s*s+m*m), dSum=pts.reduce((a,b)=>a+b,0), dSq=pts.reduce((a,b)=>a+b*b,0);
+  const newN=op==='add'?n+pts.length:Math.max(1,n-pts.length);
+  const newM=(op==='add'?sum+dSum:sum-dSum)/newN;
+  const newSq=op==='add'?sumSq+dSq:sumSq-dSq;
+  const newS=Math.sqrt(Math.max(0,newSq/newN - newM*newM));
+  document.getElementById('s8-out').innerHTML =
+    tex(`\\bar{x}_{\\text{新}} = ${newM.toFixed(1)}, \\qquad s_{\\text{新}} = \\sqrt{\\frac{${newSq.toFixed(1)}}{${newN}} - ${newM.toFixed(1)}^2} = ${newS.toFixed(2)}`, true);
+}
+function calcS9(mode) {
+  const el = document.getElementById('s9-out');
+  if (mode === 'min') el.innerHTML = tex(`d_{\\min}(\\text{関東})=1411.8 < d_{\\min}(\\text{近畿})=1588.0 \\Rightarrow \\text{関東}`, true);
+  if (mode === 'max') el.innerHTML = tex(`d_{\\max}(\\text{関東})=1629.3 > d_{\\max}(\\text{近畿})=1597.6 \\Rightarrow \\text{近畿(要注意!)}`, true);
+  if (mode === 'avg') el.innerHTML = tex(`d_{\\text{avg}}(\\text{関東})=1520.6 < d_{\\text{avg}}(\\text{近畿})=1592.8 \\Rightarrow \\text{関東}`, true);
+}
+function calcS10() {
+  const a=Math.max(0.01,Number(document.getElementById('s10-a').value)||1), b=Math.max(0.01,Number(document.getElementById('s10-b').value)||1), t=Math.max(1,Number(document.getElementById('s10-t').value)||1);
+  const g=(Math.pow(b/a,1/t)-1)*100;
+  document.getElementById('s10-out').innerHTML =
+    tex(`g = \\left(\\frac{${b}}{${a}}\\right)^{\\frac{1}{${t}}} - 1 = ${g.toFixed(1)}\\%`, true);
+}
+
+// =========================================================================
+// 10. タブ4：🎯 5択演習（STEP 3：60分本番形式24問）
+// =========================================================================
+function initStep3() { buildStep3Queue(); renderStep3(); }
+function setS3Mode(m) { s3Mode = m; buildStep3Queue(); renderStep3(); }
+function buildStep3Queue() {
+  if (s3Mode === 'calc') s3Queue = EXAM_24.filter(q => q.calc);
+  else if (s3Mode === 'wrong') s3Queue = EXAM_24.filter(q => state.eStatus[q.id] === 'wrong');
+  else if (s3Mode === 'all') s3Queue = [...EXAM_24];
+  else {
+    const scWeak = {};
+    SUBCATS.forEach(sc => { scWeak[sc.id] = POINTS_60.filter(p => p.sc === sc.id && state.pStatus[p.id] !== 'grad').length; });
+    s3Queue = [...EXAM_24].sort((a, b) => (scWeak[b.sc] || 0) - (scWeak[a.sc] || 0));
+  }
+  s3Idx = 0;
+  s3Answered = false;
+}
+
+function renderStep3() {
+  const view = document.getElementById('view-step3');
+  const wrongCnt = EXAM_24.filter(q => state.eStatus[q.id] === 'wrong').length;
+  const topCard = `
+    <div class="card card-tight">
+      <div class="row" style="margin-bottom:8px;">
+        <div class="row" style="gap:6px;">
+          <span class="pill pill-emerald">⏱️ 60分5択演習</span>
+          <span id="clock-s3" class="num" style="font-size:17px;font-weight:900;">${fmtClock(state.timers.s3)}</span>
+        </div>
+        <div class="row" style="gap:4px;">
+          <button id="tbtn-s3" class="btn btn-sm" onclick="toggleTimer('s3')">${runningTimer==='s3'?'⏸ 停止':'▶ 開始'}</button>
+          <button class="btn btn-sm" onclick="resetTimer('s3',3600)">↺</button>
+        </div>
+      </div>
+      <div class="chip-bar">
+        <button class="chip ${s3Mode==='weak'?'active':''}" onclick="setS3Mode('weak')">🔥 弱点優先24</button>
+        <button class="chip ${s3Mode==='all'?'active':''}" onclick="setS3Mode('all')">⏱️ 本番通し24</button>
+        <button class="chip ${s3Mode==='calc'?'active':''}" onclick="setS3Mode('calc')">⚾ 計算8問特訓</button>
+        <button class="chip ${s3Mode==='wrong'?'active':''}" onclick="setS3Mode('wrong')">🔥 誤答リベンジ(${wrongCnt})</button>
+      </div>
+    </div>
+  `;
+
+  if (s3Queue.length === 0) {
+    view.innerHTML = topCard + `
+      <div class="card" style="text-align:center;padding:24px 15px;">
+        <div style="font-size:36px;margin-bottom:6px;">🎉</div>
+        <div style="font-size:15px;font-weight:900;">該当する問題はありません！</div>
+      </div>`;
+    return;
+  }
+
+  if (s3Idx >= s3Queue.length) {
+    const cor = s3Queue.filter(q => state.eStatus[q.id] === 'correct').length;
+    const rate = Math.round((cor / s3Queue.length) * 100);
+    const pass = rate >= 70;
+    view.innerHTML = topCard + `
+      <div class="card" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:40px;margin-bottom:6px;">${pass ? '🏆' : '🔥'}</div>
+        <div class="num" style="font-size:24px;font-weight:900;color:${pass?'var(--emerald)':'var(--coral)'};">正答率 ${rate}% (${cor}/${s3Queue.length})</div>
+        <div style="font-size:13px;font-weight:900;margin:6px 0 14px;">
+          ${pass ? '🎉 合格ライン(70%)突破！本番もこの調子でOK！' : 'あと ' + (70 - rate) + 'pt！弱点プリントで総仕上げしよう！'}
+        </div>
+        <div class="stack">
+          <button class="btn btn-coral" onclick="openPrintModal()">🖨️ A4モノクロ弱点プリントを印刷</button>
+          <button class="btn" onclick="buildStep3Queue();renderStep3();">もう一度解く</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const q = s3Queue[s3Idx];
+  const nums = ['①', '②', '③', '④', '⑤'];
+
+  view.innerHTML = topCard + `
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <div class="row" style="gap:5px;">
+          <span class="pill">${q.sc}</span>
+          ${q.calc ? '<span class="pill pill-amber">⚾ 計算問題</span>' : ''}
+        </div>
+        <span class="num" style="font-size:12px;font-weight:900;color:var(--muted);">Q ${s3Idx+1} / ${s3Queue.length}</span>
+      </div>
+      <div style="margin:0 0 12px;font-size:15px;font-weight:700;line-height:1.65;white-space:pre-line;">${renderRichText(q.q)}</div>
+      <div class="stack" style="gap:8px;">
+        ${q.choices.map((c, i) => `
+          <button id="e3-${i}" class="choice-btn" onclick="answerStep3(${i})">
+            <span style="font-weight:900;color:var(--muted);flex-shrink:0;">${nums[i]}</span>
+            <span style="overflow-x:auto;">${renderRichText(c)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="s3-fb" class="hidden" style="margin-top:12px;"></div>
+    </div>
+  `;
+}
+
+function answerStep3(chosen) {
+  if (s3Answered) return;
+  s3Answered = true;
+  const q = s3Queue[s3Idx];
+  const ok = (chosen === q.ans);
+  state.eStatus[q.id] = ok ? 'correct' : 'wrong';
+  saveState();
+
+  const nums = ['①', '②', '③', '④', '⑤'];
+  q.choices.forEach((_, i) => {
+    const b = document.getElementById('e3-' + i);
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === chosen) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  const fb = document.getElementById('s3-fb');
+  fb.classList.remove('hidden');
+  fb.innerHTML = `
+    <div class="stack" style="gap:8px;">
+      <div style="font-size:14.5px;font-weight:900;color:${ok?'var(--emerald)':'var(--coral)'};">
+        ${ok ? '⭕ 正解！' : `❌ 不正解（正解は ${nums[q.ans]}）`}
+      </div>
+      <div class="hack-box hack-wana">
+        <span class="hack-title" style="color:var(--amber);">⚠️ 常識のワナ</span>
+        ${renderRichText(q.wana)}
+      </div>
+      <div class="hack-box hack-trick">
+        <span class="hack-title" style="color:var(--coral);">🎯 本番のひっかけ手口</span>
+        ${renderRichText(q.trick)}
+      </div>
+      <div class="hack-box hack-rule">
+        <span class="hack-title" style="color:var(--emerald);">⚡ 0.5秒即決ルール</span>
+        ${renderRichText(q.rule)}
+      </div>
+      ${q.baseball ? `<div class="hack-box hack-bball"><span class="hack-title" style="color:var(--cyan);">⚾ プロ野球翻訳 ＆ LaTeX途中式</span>${renderRichText(q.baseball)}</div>` : ''}
+      <div class="card card-tight" style="margin-bottom:0;background:var(--surface2);font-size:12px;line-height:1.55;">
+        ${q.exps.map((e, i) => `<div style="${i===q.ans?'font-weight:900;color:var(--emerald);':''}">${nums[i]} ${renderRichText(e)}</div>`).join('')}
+      </div>
+      <button class="btn btn-emerald" onclick="s3Idx++;s3Answered=false;renderStep3();window.scrollTo({top:0,behavior:'smooth'});">
+        ${s3Idx === s3Queue.length - 1 ? 'スコアボードを見る 🏆' : '次の問題へ進む →'}
+      </button>
+    </div>
+  `;
+}
+
+// =========================================================================
+// 11. 🖨️ A4モノクロ印刷（3モード＋プレビュー＋LaTeX数式完全対応）
+// =========================================================================
+function openPrintModal() {
+  document.getElementById('print-modal').classList.remove('hidden');
+  setPrintMode(printMode);
+}
+function closePrintModal() { document.getElementById('print-modal').classList.add('hidden'); }
+
+function setPrintMode(m) {
+  printMode = m;
+  ['weak', 'calc', 'all'].forEach(k => document.getElementById('pm-' + k).classList.toggle('active', k === m));
+  const html = buildPrintHtml(m);
+  document.getElementById('print-area').innerHTML = html;
+  document.getElementById('print-preview-box').innerHTML = html;
+}
+
+function togglePrintPreview() {
+  document.getElementById('print-preview-wrap').classList.toggle('hidden');
+}
+
+function buildPrintHtml(mode) {
+  const today = new Date().toLocaleDateString('ja-JP');
+  const title = mode === 'weak' ? 'モード1：自分の「穴」だけ超圧縮A4シート'
+    : mode === 'calc' ? 'モード2：必出10大計算・LaTeX公式＆プロ野球翻訳シート'
+    : 'モード3：全60論点＋10公式 完全制覇バイブル';
+
+  let html = `
+    <div class="p-header">
+      <div>
+        <div style="font-size:12.5pt;font-weight:900;">統計検定 専門統計調査士 最短合格ハック（A4モノクロ）</div>
+        <div style="font-size:8pt;">${title}</div>
+      </div>
+      <div class="num" style="font-size:8pt;font-weight:700;">出力日：${today}</div>
+    </div>
+  `;
+
+  const renderPtBox = p => `
+    <div class="p-box">
+      <div><strong>[${p.sc}] ⚡即決：</strong>${renderRichText(p.rule.replace(/\{\{(.+?)\}\}/g, '<strong>$1</strong>'))}</div>
+      <div><strong>⚠️ワナ：</strong>${renderRichText(p.wana)}</div>
+      <div><strong>🎯手口：</strong>${renderRichText(p.trick)}</div>
+    </div>
+  `;
+
+  if (mode === 'weak') {
+    const holes = POINTS_60.filter(p => state.pStatus[p.id] !== 'grad');
+    const wrongs = EXAM_24.filter(q => state.eStatus[q.id] === 'wrong');
+    html += `<div class="p-sec">■ 未卒業・自分の「穴」リスト（${holes.length}論点）</div>`;
+    html += `<div class="p-grid">${holes.map(renderPtBox).join('')}</div>`;
+    if (wrongs.length > 0) {
+      html += `<div class="p-sec">■ 本番5択で間違えた問題（${wrongs.length}問）</div>`;
+      html += `<div class="p-grid">${wrongs.map(q => `
+        <div class="p-box">
+          <div><strong>[${q.sc}]</strong> ${renderRichText(q.rule)}</div>
+          <div><strong>⚠️ワナ：</strong>${renderRichText(q.wana)}</div>
+        </div>
+      `).join('')}</div>`;
+    }
+  } else if (mode === 'calc') {
+    html += `<div class="p-sec">■ 過去問必出10大計算パターン（LaTeX公式 × プロ野球翻訳 × ひっかけ回避）</div>`;
+    html += CALC_10.map(c => `
+      <div class="p-calc">
+        <div style="font-weight:900;font-size:9pt;">#${c.num} ${renderRichText(c.title)}（${c.tag}）</div>
+        <div class="p-math">${tex(c.texFormula, true)}</div>
+        <div><strong>⚾野球翻訳：</strong>${renderRichText(c.stepB)}</div>
+        <div><strong>⚠️ワナ＆電卓ワザ：</strong>${renderRichText(c.wana)} ／ ${renderRichText(c.trick)}</div>
+      </div>
+    `).join('');
+  } else {
+    html += `<div class="p-sec">■ 全60論点 完全制覇バイブル（3大分野×12小分類）</div>`;
+    html += `<div class="p-grid">${POINTS_60.map(renderPtBox).join('')}</div>`;
+    html += `<div class="p-sec">■ 必出10大計算 LaTeX公式チートシート</div>`;
+    html += `<div class="p-grid">${CALC_10.map(c => `
+      <div class="p-box">
+        <div style="font-weight:900;">#${c.num} ${renderRichText(c.title)}</div>
+        <div class="p-math">${tex(c.texFormula, true)}</div>
+        <div><strong>⚾</strong> ${renderRichText(c.stepB)}</div>
+      </div>
+    `).join('')}</div>`;
+  }
+  return html;
+}
+
+function execPrint() {
+  setPrintMode(printMode);
+  closePrintModal();
+  setTimeout(() => window.print(), 120);
+}
+
+// =========================================================================
+// 12. リセット＆初期化
+// =========================================================================
+function openResetModal() { closePrintModal(); document.getElementById('reset-modal').classList.remove('hidden'); }
+function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+function confirmReset() {
+  clearInterval(timerInt);
+  runningTimer = null;
+  state.pStatus = {};
+  state.eStatus = {};
+  state.timers = { s1: 1800, s2: 3600, s3: 3600 };
+  saveState();
+  closeResetModal();
+  switchTab('step1');
+  showToast('すべての学習データをリセットしました');
+}
+
+window.onload = function () {
+  loadState();
+  switchTab('step1');
+};
+</script>
+</body>
+</html>
